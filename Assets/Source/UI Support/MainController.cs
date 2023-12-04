@@ -4,7 +4,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI; // for GUI elements: Button, Toggle
 
-public partial class MainController : MonoBehaviour {
+public partial class MainController : MonoBehaviour
+{
 
     // reference to all UI elements in the Canvas
     public TheWorld mModel = null;
@@ -14,7 +15,8 @@ public partial class MainController : MonoBehaviour {
 
 
     // Use this for initialization
-    void Start() {
+    void Start()
+    {
         Debug.Assert(mModel != null);
         Debug.Assert(SNControl != null);
         Debug.Assert(LookAtControl != null);
@@ -29,6 +31,12 @@ public partial class MainController : MonoBehaviour {
 
     void NewSelectedSceneNode(Transform t)
     {
-        mModel.SetSelectedSceneNode(t.gameObject.GetComponent<SceneNode>());
+        /*
+        Commented out for the error message popping up when commented out the 
+        NodeCam in TheWorld.cs.
+        By Ka Hin.
+        */
+        // mModel.SetSelectedSceneNode(t.gameObject.GetComponent<SceneNode>());
+        Debug.Log("This function is not implemented yet.\nPlease see comment in MainController.cs");
     }
 }

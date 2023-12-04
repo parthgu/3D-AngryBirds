@@ -3,17 +3,22 @@ using System.Collections.Generic;
 using UnityEngine;
 
 // [ExecuteInEditMode]
-public partial class TheWorld : MonoBehaviour {
-
+public partial class TheWorld : MonoBehaviour
+{
+    /*
+    Commented out the NodeCam stuff because I don't see we are using it for now.
+    By Ka Hin.
+    */
     public SceneNode RootNode;
-    public CameraAtNode NodeCam;
+    // public CameraAtNode NodeCam;
 
-    	// Use this for initialization
-	void Start () {
+    // Use this for initialization
+    void Start()
+    {
         Debug.Assert(RootNode != null);
-        Debug.Assert(NodeCam != null);
+        // Debug.Assert(NodeCam != null);
 
-        NodeCam.SetCameraToNode(RootNode);
+        // NodeCam.SetCameraToNode(RootNode);
     }
 
     void Update()
@@ -24,9 +29,9 @@ public partial class TheWorld : MonoBehaviour {
 
     public SceneNode GetRootNode() { return RootNode; }
 
-    public void SetSelectedSceneNode(SceneNode n)
-    {
-        NodeCam.SetCameraToNode(n);
-    }
-    
+    // public void SetSelectedSceneNode(SceneNode n)
+    // {
+    //     NodeCam.SetCameraToNode(n);
+    // }
+
 }
