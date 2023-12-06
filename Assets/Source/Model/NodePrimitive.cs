@@ -14,6 +14,7 @@ public class NodePrimitive: MonoBehaviour {
 
     private int mRotateDirection = 1;
     private float mCurrentAngle = 0f;
+    private Matrix4x4 mMatrix;
 
 	// Use this for initialization
 	void Start () {
@@ -42,7 +43,13 @@ public class NodePrimitive: MonoBehaviour {
         Matrix4x4 invP = Matrix4x4.TRS(-Pivot, Quaternion.identity, Vector3.one);
         Matrix4x4 trs = Matrix4x4.TRS(transform.localPosition, transform.localRotation, transform.localScale);
         Matrix4x4 m = nodeMatrix * p * trs * invP;
+        mMatrix = m;
         GetComponent<Renderer>().material.SetMatrix("MyTRSMatrix", m);
         GetComponent<Renderer>().material.SetColor("MyColor", MyColor);
+    }
+
+    public Matrix4x4 getMatrix()
+    {
+        return mMatrix;
     }
 }
