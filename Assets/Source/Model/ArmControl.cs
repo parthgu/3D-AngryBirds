@@ -57,11 +57,15 @@ public class ArmControl : MonoBehaviour
         {
             return;
         }
+        if(node.ChildrenList.Count == 0){
+            return;
+        }
 
         // set node transform z rotation to v
         Vector3 r = node.transform.localRotation.eulerAngles;
         r.x = v / 2.5f;
         node.transform.localRotation = Quaternion.Euler(r);
+
         foreach (SceneNode child in node.ChildrenList)
         {
             updateAllNodeRotation(child, v);
