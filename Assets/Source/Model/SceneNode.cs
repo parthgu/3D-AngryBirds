@@ -6,7 +6,6 @@ public class SceneNode : MonoBehaviour {
 
     protected Matrix4x4 mCombinedParentXform;
     
-    public Transform AxisFrame;
     public Vector3 NodeOrigin = Vector3.zero;
     public List<NodePrimitive> PrimitiveList;
     public List<SceneNode> ChildrenList;
@@ -18,14 +17,8 @@ public class SceneNode : MonoBehaviour {
 
     const float kAxisFrameSize = 2f;
 
-    void Awake()
-    {
-        ToggleAxisFrame(false);
-    }
-
 	// Use this for initialization
 	protected void Start () {
-        Debug.Assert(AxisFrame != null);
         InitializeSceneNode();
         // Debug.Log("PrimitiveList:" + PrimitiveList.Count);
 	}
@@ -33,10 +26,6 @@ public class SceneNode : MonoBehaviour {
 	// Update is called once per frame
 	void Update () {
 	}
-
-    public void ToggleAxisFrame(bool toShow) {
-         AxisFrame.gameObject.SetActive(toShow);
-    }
 
     private void InitializeSceneNode()
     {
@@ -62,10 +51,6 @@ public class SceneNode : MonoBehaviour {
         NodeLocation = mCombinedParentXform.GetColumn(3);
         NodeForward = c2;
         NodeUp = c1;
-
-        AxisFrame.transform.localPosition = NodeLocation;  // our location is Pivot 
-        AxisFrame.transform.localScale = s * kAxisFrameSize;
-        AxisFrame.transform.localRotation = q; 
 
         // propagate to all children
         foreach (SceneNode child in ChildrenList)

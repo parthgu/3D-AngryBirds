@@ -8,7 +8,6 @@ public class SceneNodeControl : MonoBehaviour {
     public TMP_Dropdown TheMenu = null;
     public SceneNode TheRoot = null;
     public XfromControl XformControl = null;
-    public Toggle ShowAxis = null;
 
     const string kChildSpace = ".";
     List<TMP_Dropdown.OptionData> mSelectMenuOptions = null;
@@ -25,9 +24,6 @@ public class SceneNodeControl : MonoBehaviour {
         Debug.Assert(TheMenu != null);
         Debug.Assert(TheRoot != null);
         Debug.Assert(XformControl != null);
-        Debug.Assert(ShowAxis != null);
-
-        ShowAxis.onValueChanged.AddListener(ToggleAxisFrame);
 
         mSelectMenuOptions = new List<TMP_Dropdown.OptionData>();
         mSelectMenuOptions.Add(new TMP_Dropdown.OptionData(TheRoot.transform.name));
@@ -38,7 +34,6 @@ public class SceneNodeControl : MonoBehaviour {
 
         XformControl.SetSelectedObject(TheRoot.transform);
         PreIndex = 0;  // set current menu index to the root
-        ToggleAxisFrame(ShowAxis.isOn);
     }
 
     public void SetSelectionChangeCallback(SelectChangeCallbackDelegate s)
@@ -65,16 +60,7 @@ public class SceneNodeControl : MonoBehaviour {
     {
         XformControl.SetSelectedObject(mSelectedTransform[index]);
 
-        // handle axis frame
-        ToggleAxisFrame(false);  // make sure pre-selected axis frame is off
-        PreIndex = index;  // this is the currently selected
-        ToggleAxisFrame(ShowAxis.isOn);
-
         if (mCallBack != null)
             mCallBack(mSelectedTransform[index]);
-    }
-
-    void ToggleAxisFrame(bool toShow) {
-        mSelectedTransform[PreIndex].gameObject.GetComponent<SceneNode>().ToggleAxisFrame(toShow);
     }
 }
