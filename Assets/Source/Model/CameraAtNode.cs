@@ -12,10 +12,6 @@ public class CameraAtNode : MonoBehaviour {
 
 	// Use this for initialization
 	void Start () {
-        GameObject g = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-        g.GetComponent<Renderer>().material.color = Color.green;
-        LineOfSight = g.AddComponent<LineSegment>();
-        LineOfSight.SetWidth(0.05f);
     }
 
     void Update()
@@ -25,9 +21,6 @@ public class CameraAtNode : MonoBehaviour {
             gameObject.SetActive(true);
             transform.localPosition = AtNode.NodeLocation + kCamPosition * AtNode.NodeForward;
             transform.localRotation = Quaternion.LookRotation(AtNode.NodeForward, AtNode.NodeUp);
-
-            Vector3 p2 = transform.localPosition + kSightLength * AtNode.NodeForward;
-            LineOfSight.SetEndPoints(AtNode.NodeLocation, p2);
         } else
         {
             gameObject.SetActive(false);
