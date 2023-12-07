@@ -5,7 +5,6 @@ using UnityEngine;
 [ExecuteInEditMode]
 public partial class TheWorld : MonoBehaviour
 {
-
     public SceneNode RootNode;
     public CameraAtNode NodeCam;
     public SceneNode TipNode;

@@ -33,7 +33,6 @@ public class SceneNodeControl : MonoBehaviour {
         TheMenu.onValueChanged.AddListener(SelectionChange);
 
         XformControl.SetSelectedObject(TheRoot.transform);
-        PreIndex = 0;  // set current menu index to the root
     }
 
     public void SetSelectionChangeCallback(SelectChangeCallbackDelegate s)
