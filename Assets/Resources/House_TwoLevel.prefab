@@ -29,8 +29,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 9147633786569592355}
   - {fileID: 7990673818365379778}
+  - {fileID: 9147633786569592355}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &150004400631360379
@@ -43,7 +43,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1436853674662672327, guid: 2578af2cde6564f4fadf53613505939a, type: 3}
       propertyPath: m_Name
-      value: House1
+      value: BottomHouse
       objectReference: {fileID: 0}
     - target: {fileID: 8999881194346063192, guid: 2578af2cde6564f4fadf53613505939a, type: 3}
       propertyPath: m_LocalPosition.x
@@ -105,7 +105,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1436853674662672327, guid: 2578af2cde6564f4fadf53613505939a, type: 3}
       propertyPath: m_Name
-      value: House1 (1)
+      value: TopHouse
       objectReference: {fileID: 0}
     - target: {fileID: 8999881194346063192, guid: 2578af2cde6564f4fadf53613505939a, type: 3}
       propertyPath: m_LocalPosition.x
