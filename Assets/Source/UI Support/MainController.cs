@@ -15,9 +15,6 @@ public partial class MainController : MonoBehaviour {
     void Start() {
         Debug.Assert(mModel != null);
         Debug.Assert(LookAt != null);
-
-
-        LookAt.localPosition = new Vector3(0f, 0f, 0f);
     }
 
     void NewSelectedSceneNode(Transform t)

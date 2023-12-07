@@ -6,7 +6,9 @@ public class ArmControl : MonoBehaviour
 {
     public SceneNode mRootNode = null;
     public SliderWithEcho mSlider = null;
+    public SliderWithEcho mAngleSlider = null;
     public Button mLaunchButton = null;
+    public GameObject Bird;
 
     private bool isLaunched = false;
     private float nodeRotation;
@@ -18,14 +20,19 @@ public class ArmControl : MonoBehaviour
         Debug.Assert(mRootNode != null);
         Debug.Assert(mSlider != null);
         Debug.Assert(mLaunchButton != null);
+        Debug.Assert(mAngleSlider != null);
+        Debug.Assert(Bird != null);
 
         mSlider.SetSliderListener(updateNodeRotation);
+        mAngleSlider.SetSliderListener(updateBirdAngle);
 
         // Add a listener to the launch button
         mLaunchButton.onClick.AddListener(OnLaunchButtonClick);
 
         nodeRotation = mSlider.GetSliderValue();
         updateNodeRotation(nodeRotation);
+
+        Bird.GetComponent<Rigidbody>().useGravity = false;
     }
 
     // Update is called once per frame
@@ -39,8 +46,8 @@ public class ArmControl : MonoBehaviour
             if(nodeRotation <= 0){
                 isLaunched = false;
                 nodeRotation = 0;
-                updateNodeRotation(0);
                 mSlider.SetSliderValue(0);
+                mAngleSlider.SetSliderValue(0);
             }
         }
     }
@@ -49,6 +56,7 @@ public class ArmControl : MonoBehaviour
     {
         updateAllNodeRotation(mRootNode, -v);
         nodeRotation = v;
+        updateBirdRotation((v * 1.5f) - 90f);
     }
 
     private void updateAllNodeRotation(SceneNode node, float v)
@@ -70,6 +78,22 @@ public class ArmControl : MonoBehaviour
         {
             updateAllNodeRotation(child, v);
         }
+    }
+
+    public void updateBirdRotation(float v)
+    {
+        // set bird transform z rotation to v
+        Vector3 r = Bird.transform.localRotation.eulerAngles;
+        r.z = v;
+        Bird.transform.localRotation = Quaternion.Euler(r);
+    }
+
+    void updateBirdAngle(float v)
+    {
+        // set bird transform y rotation to v
+        Vector3 r = Bird.transform.localRotation.eulerAngles;
+        r.y = v;
+        Bird.transform.localRotation = Quaternion.Euler(r);
     }
 
     private void OnLaunchButtonClick()
