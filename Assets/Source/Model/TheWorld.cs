@@ -6,16 +6,12 @@ using UnityEngine;
 public partial class TheWorld : MonoBehaviour
 {
     public SceneNode RootNode;
-    public CameraAtNode NodeCam;
     public SceneNode TipNode;
 
     // Use this for initialization
     void Start()
     {
         Debug.Assert(RootNode != null);
-        Debug.Assert(NodeCam != null);
-
-        NodeCam.SetCameraToNode(TipNode);
     }
 
     void Update()
@@ -25,10 +21,5 @@ public partial class TheWorld : MonoBehaviour
     }
 
     public SceneNode GetRootNode() { return RootNode; }
-
-    public void SetSelectedSceneNode(SceneNode n)
-    {
-        NodeCam.SetCameraToNode(n);
-    }
 
 }

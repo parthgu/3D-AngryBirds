@@ -16,9 +16,4 @@ public partial class MainController : MonoBehaviour {
         Debug.Assert(mModel != null);
         Debug.Assert(LookAt != null);
     }
-
-    void NewSelectedSceneNode(Transform t)
-    {
-        mModel.SetSelectedSceneNode(t.gameObject.GetComponent<SceneNode>());
-    }
 }

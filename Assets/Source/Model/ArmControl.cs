@@ -181,8 +181,8 @@ public class ArmControl : MonoBehaviour
         if (birdPathRenderer != null)
         {
             // Set the width
-            birdPathRenderer.startWidth = 0.2f; // Adjust the width as needed
-            birdPathRenderer.endWidth = 0.2f;   // Adjust the width as needed
+            birdPathRenderer.startWidth = 0.3f; // Adjust the width as needed
+            birdPathRenderer.endWidth = 0.3f;   // Adjust the width as needed
         }
     }
 
