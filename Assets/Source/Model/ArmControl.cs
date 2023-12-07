@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
+using System.Collections.Generic;
 
 public class ArmControl : MonoBehaviour
 {
@@ -11,25 +12,28 @@ public class ArmControl : MonoBehaviour
     public Button mLaunchButton = null;
     public GameObject Bird;
 
-    private bool isLaunched = false;
+    private bool isLaunching = false;
+    private bool hasLaunched = false;
     private float nodeRotation;
     private float springBackSpeed = 10f;
     private Vector3 launchDirection;
     private float launchForce;
 
-    // public LineRenderer birdPathRenderer;
+    private LineRenderer birdPathRenderer;
     public int pathResolution = 30;  // Number of points on the trajectory path
 
     // Start is called before the first frame update
     void Start()
     {
+        birdPathRenderer = Bird.GetComponent<LineRenderer>();
+
         Debug.Assert(mRootNode != null);
         Debug.Assert(mPowerSlider != null);
         Debug.Assert(mLaunchButton != null);
         Debug.Assert(mYRotationSlider != null);
         Debug.Assert(mZRotationSlider != null);
         Debug.Assert(Bird != null);
-        // Debug.Assert(birdPathRenderer != null);
+        Debug.Assert(birdPathRenderer != null);
 
         mPowerSlider.SetSliderListener(updateNodeRotation);
         mYRotationSlider.SetSliderListener(updateBirdYRotation);
@@ -44,12 +48,14 @@ public class ArmControl : MonoBehaviour
         Bird.GetComponent<Rigidbody>().useGravity = false;
         launchDirection = Bird.transform.right;
         launchForce = 0f;
+
+        ConfigureLineRenderer();        
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (isLaunched)
+        if (isLaunching)
         {
             nodeRotation -= springBackSpeed * Time.deltaTime;
             updateNodeRotation(nodeRotation);
@@ -64,21 +70,19 @@ public class ArmControl : MonoBehaviour
                 mYRotationSlider.SetSliderValue(0);
                 mZRotationSlider.SetSliderValue(0);
 
-                isLaunched = false;
+                isLaunching = false;
             }
         }
-        else{
-            updateBirdPath();
-        }
-
     }
 
     public void updateNodeRotation(float v)
     {
         updateAllNodeRotation(mRootNode, -v);
         nodeRotation = v;
-        if(!isLaunched)
+        launchForce = mPowerSlider.GetSliderValue() / 3f;
+        if(!hasLaunched){
             updateBirdPath();
+        }
     }
 
     private void updateAllNodeRotation(SceneNode node, float v)
@@ -108,8 +112,10 @@ public class ArmControl : MonoBehaviour
         Vector3 r = Bird.transform.localRotation.eulerAngles;
         r.z = v;
         Bird.transform.localRotation = Quaternion.Euler(r);
-        if(!isLaunched)
+        launchDirection = Bird.transform.right;
+        if(!hasLaunched){
             updateBirdPath();
+        }
     }
 
     void updateBirdYRotation(float v)
@@ -118,45 +124,67 @@ public class ArmControl : MonoBehaviour
         Vector3 r = Bird.transform.localRotation.eulerAngles;
         r.y = v;
         Bird.transform.localRotation = Quaternion.Euler(r);
-        if(!isLaunched)
+        launchDirection = Bird.transform.right; 
+        if(!hasLaunched){
             updateBirdPath();
+        }
     }
 
     private void OnLaunchButtonClick()
     {
-        isLaunched = true;
+        isLaunching = true;
+        hasLaunched = true;
         springBackSpeed = mPowerSlider.GetSliderValue() * 7.5f;
         Bird.transform.GetChild(0).gameObject.SetActive(false);
         launchDirection = Bird.transform.right;
         launchForce = mPowerSlider.GetSliderValue() / 3f;
+        birdPathRenderer.positionCount = 0;
     }
 
     void updateBirdPath()
     {
-        // // Calculate the trajectory path points
-        // Vector3[] pathPoints = CalculateTrajectoryPath();
+        // Calculate the trajectory path points
+        Vector3[] pathPoints = CalculateTrajectoryPath();
 
-        // // Update the Line Renderer positions
-        // birdPathRenderer.positionCount = pathPoints.Length;
-        // birdPathRenderer.SetPositions(pathPoints);
+        // Update the Line Renderer positions
+        birdPathRenderer.positionCount = pathPoints.Length;
+        birdPathRenderer.SetPositions(pathPoints);
     }
 
-    // Vector3[] CalculateTrajectoryPath()
-    // {
-    //     // Calculate the trajectory path based on current slider values
-    //     Vector3[] pathPoints = new Vector3[pathResolution + 1];
-    //     float timeInterval = springBackSpeed / pathResolution;
+    Vector3[] CalculateTrajectoryPath()
+    {
+        
+        // Calculate the trajectory path based on current slider values
+        List<Vector3> pathPoints = new List<Vector3>();
+        float timeStep = 0.2f; // Time interval for simulation
+        float currentTime = 0f;
 
-    //     for (int i = 0; i <= pathResolution; i++)
-    //     {
-    //         float t = i * timeInterval;
-    //         float y = launchForce * t - 0.5f * Physics.gravity.y * t * t;
-    //         float x = launchDirection.x * t;
-    //         float z = launchDirection.z * t;
+        Vector3 currentPosition = Bird.transform.position;
+        Vector3 currentVelocity = launchDirection * launchForce;
 
-    //         pathPoints[i] = new Vector3(x, y, z) + Bird.transform.position;
-    //     }
+        // Simulate the projectile motion and record positions
+        for (int i = 0; i < pathResolution; i++)
+        {
+            pathPoints.Add(currentPosition);
 
-    //     return pathPoints;
-    // }
+            // Update position and velocity using projectile motion equations
+            currentPosition += currentVelocity * timeStep;
+            currentVelocity += Physics.gravity * timeStep;
+            currentTime += timeStep;
+        }
+
+        return pathPoints.ToArray();   
+    }
+
+    void ConfigureLineRenderer()
+    {
+        if (birdPathRenderer != null)
+        {
+            // Set the width
+            birdPathRenderer.startWidth = 0.2f; // Adjust the width as needed
+            birdPathRenderer.endWidth = 0.2f;   // Adjust the width as needed
+        }
+    }
+
+
 }
