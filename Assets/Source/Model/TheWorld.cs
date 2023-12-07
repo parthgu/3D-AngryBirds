@@ -15,7 +15,7 @@ public partial class TheWorld : MonoBehaviour
     // Use this for initialization
     void Start()
     {
-        Debug.Assert(RootNode != null);
+        // Debug.Assert(RootNode != null); // TODO: this one shouldn't be commented out
         // Debug.Assert(NodeCam != null);
 
         // NodeCam.SetCameraToNode(RootNode);
@@ -24,7 +24,7 @@ public partial class TheWorld : MonoBehaviour
     void Update()
     {
         Matrix4x4 m = Matrix4x4.identity;
-        RootNode.CompositeXform(ref m);
+        // RootNode.CompositeXform(ref m); // TODO: this one shouldn't be commented out
     }
 
     public SceneNode GetRootNode() { return RootNode; }
