@@ -42,8 +42,9 @@ public class ArmControl : MonoBehaviour
         {
             nodeRotation -= springBackSpeed * Time.deltaTime;
             updateNodeRotation(nodeRotation);
-            
-            if(nodeRotation <= 0){
+
+            if (nodeRotation <= 0)
+            {
                 isLaunched = false;
                 nodeRotation = 0;
                 mSlider.SetSliderValue(0);
@@ -65,7 +66,8 @@ public class ArmControl : MonoBehaviour
         {
             return;
         }
-        if(node.ChildrenList.Count == 0){
+        if (node.ChildrenList.Count == 0)
+        {
             return;
         }
 
@@ -92,7 +94,9 @@ public class ArmControl : MonoBehaviour
     {
         // set bird transform y rotation to v
         Vector3 r = Bird.transform.localRotation.eulerAngles;
-        r.y = v;
+        // r.y = v;
+        // r.x = v;
+        r.z = v;
         Bird.transform.localRotation = Quaternion.Euler(r);
     }
 
