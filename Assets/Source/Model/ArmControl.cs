@@ -156,7 +156,7 @@ public class ArmControl : MonoBehaviour
         
         // Calculate the trajectory path based on current slider values
         List<Vector3> pathPoints = new List<Vector3>();
-        float timeStep = 0.2f; // Time interval for simulation
+        float timeStep = 0.25f; // Time interval for simulation
         float currentTime = 0f;
 
         Vector3 currentPosition = Bird.transform.position;
@@ -186,5 +186,23 @@ public class ArmControl : MonoBehaviour
         }
     }
 
+    public void initBird(){
+        Bird.transform.GetChild(0).gameObject.SetActive(true);
+        Bird.GetComponent<Rigidbody>().useGravity = false;
+        Bird.GetComponent<Rigidbody>().velocity = Vector3.zero;
+        Bird.GetComponent<Rigidbody>().angularVelocity = Vector3.zero;
+        Bird.transform.position = new Vector3(-18.5f, 6.6f, 0f);
+        Bird.transform.rotation = Quaternion.Euler(0f, 0f, 0f);
+        Bird.transform.GetChild(0).localRotation = Quaternion.Euler(0f, 0f, 0f);
+        hasLaunched = false;
+        isLaunching = false;
+        nodeRotation = 0;
+        mPowerSlider.SetSliderValue(0);
+        mYRotationSlider.SetSliderValue(0);
+        mZRotationSlider.SetSliderValue(0);
+        updateNodeRotation(0);
+        updateBirdYRotation(0);
+        updateBirdZRotation(0);
+    }
 
 }

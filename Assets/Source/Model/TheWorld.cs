@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-[ExecuteInEditMode]
+// [ExecuteInEditMode]
 public partial class TheWorld : MonoBehaviour
 {
     public SceneNode RootNode;
