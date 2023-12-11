@@ -1378,6 +1378,26 @@ PrefabInstance:
       propertyPath: m_text
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2136554812390167009, guid: aea08199ca5a30844b72945efbd14b7d, type: 3}
+      propertyPath: m_fontSize
+      value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: 2136554812390167009, guid: aea08199ca5a30844b72945efbd14b7d, type: 3}
+      propertyPath: m_margin.z
+      value: -101.01213
+      objectReference: {fileID: 0}
+    - target: {fileID: 2136554812390167009, guid: aea08199ca5a30844b72945efbd14b7d, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: 2136554812390167009, guid: aea08199ca5a30844b72945efbd14b7d, type: 3}
+      propertyPath: m_enableAutoSizing
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2136554812390167009, guid: aea08199ca5a30844b72945efbd14b7d, type: 3}
+      propertyPath: m_HorizontalAlignment
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 3195830393467630479, guid: aea08199ca5a30844b72945efbd14b7d, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
