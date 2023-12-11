@@ -5,15 +5,13 @@ using UnityEngine;
 public class EnemyBehaviour : MonoBehaviour
 {
     private Rigidbody enemyRigidbody;
+    public float destructionSpeedThreshold = 5f;
 
     // Start is called before the first frame update
     void Start()
     {
         // Get the Rigidbody component
         enemyRigidbody = GetComponent<Rigidbody>();
-
-        // Set isKinematic to true initially
-        // enemyRigidbody.isKinematic = true;
     }
 
     // Update is called once per frame
@@ -28,7 +26,18 @@ public class EnemyBehaviour : MonoBehaviour
         if (collision.gameObject.CompareTag("BirdTag"))
         {
             // Handle the collision with the enemy here
-            Debug.Log("Enemy hit by bird!");
+            Destroy(gameObject);
+        }
+        else{
+            float relativeSpeed = collision.relativeVelocity.magnitude;
+
+            // Check if the relative speed is greater than the threshold
+            if (relativeSpeed > destructionSpeedThreshold)
+            {
+                // Handle the collision with the ground here (destroy the enemy)
+                Debug.Log(relativeSpeed);
+                Destroy(gameObject);
+            }
         }
     }
 }
