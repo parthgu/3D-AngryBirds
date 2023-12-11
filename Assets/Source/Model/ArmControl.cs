@@ -14,6 +14,7 @@ public class ArmControl : MonoBehaviour
 
     private bool isLaunching = false;
     private bool hasLaunched = false;
+    public bool isAirborne = false;
     private float nodeRotation;
     private float springBackSpeed = 10f;
     private Vector3 launchDirection;
@@ -64,14 +65,15 @@ public class ArmControl : MonoBehaviour
                 // Apply force to launch the Bird in the specified direction
                 Bird.GetComponent<Rigidbody>().useGravity = true;
                 Bird.GetComponent<Rigidbody>().AddForce(launchDirection * launchForce, ForceMode.Impulse);
+                isAirborne = true;
 
                 nodeRotation = 0;
-                mPowerSlider.SetSliderValue(0);
-                mYRotationSlider.SetSliderValue(0);
-                mZRotationSlider.SetSliderValue(0);
 
                 isLaunching = false;
             }
+        }
+        if(isAirborne){
+            updateBirdRotation();
         }
     }
 
@@ -83,6 +85,12 @@ public class ArmControl : MonoBehaviour
         if(!hasLaunched){
             updateBirdPath();
         }
+    }
+
+    void updateBirdRotation(){
+        Vector3 v = Bird.GetComponent<Rigidbody>().velocity;
+        float z = Mathf.Atan2(v.y, v.x) * Mathf.Rad2Deg;
+        updateBirdZRotation(z);
     }
 
     private void updateAllNodeRotation(SceneNode node, float v)
@@ -191,11 +199,12 @@ public class ArmControl : MonoBehaviour
         Bird.GetComponent<Rigidbody>().useGravity = false;
         Bird.GetComponent<Rigidbody>().velocity = Vector3.zero;
         Bird.GetComponent<Rigidbody>().angularVelocity = Vector3.zero;
-        Bird.transform.position = new Vector3(-18.5f, 6.6f, 0f);
+        Bird.transform.position = new Vector3(-18.25f, 6.6f, 0f);
         Bird.transform.rotation = Quaternion.Euler(0f, 0f, 0f);
         Bird.transform.GetChild(0).localRotation = Quaternion.Euler(0f, 0f, 0f);
         hasLaunched = false;
         isLaunching = false;
+        isAirborne = false;
         nodeRotation = 0;
         mPowerSlider.SetSliderValue(0);
         mYRotationSlider.SetSliderValue(0);
@@ -205,4 +214,5 @@ public class ArmControl : MonoBehaviour
         updateBirdZRotation(0);
     }
 
+    
 }
