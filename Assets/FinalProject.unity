@@ -642,7 +642,7 @@ GameObject:
   - component: {fileID: 186277994}
   m_Layer: 0
   m_Name: Bird
-  m_TagString: Untagged
+  m_TagString: BirdTag
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1811,6 +1811,63 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   RootNode: {fileID: 85368130}
   TipNode: {fileID: 0}
+--- !u!1001 &446369392
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 924712342953872245, guid: bede25fac385a41e5b9a8a46cae76fa7, type: 3}
+      propertyPath: m_Name
+      value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 2483646040584829929, guid: bede25fac385a41e5b9a8a46cae76fa7, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 14.99
+      objectReference: {fileID: 0}
+    - target: {fileID: 2483646040584829929, guid: bede25fac385a41e5b9a8a46cae76fa7, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 6.55
+      objectReference: {fileID: 0}
+    - target: {fileID: 2483646040584829929, guid: bede25fac385a41e5b9a8a46cae76fa7, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -6.39
+      objectReference: {fileID: 0}
+    - target: {fileID: 2483646040584829929, guid: bede25fac385a41e5b9a8a46cae76fa7, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2483646040584829929, guid: bede25fac385a41e5b9a8a46cae76fa7, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2483646040584829929, guid: bede25fac385a41e5b9a8a46cae76fa7, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2483646040584829929, guid: bede25fac385a41e5b9a8a46cae76fa7, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2483646040584829929, guid: bede25fac385a41e5b9a8a46cae76fa7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2483646040584829929, guid: bede25fac385a41e5b9a8a46cae76fa7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2483646040584829929, guid: bede25fac385a41e5b9a8a46cae76fa7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: bede25fac385a41e5b9a8a46cae76fa7, type: 3}
 --- !u!21 &461054870
 Material:
   serializedVersion: 8
@@ -5746,7 +5803,7 @@ GameObject:
   - component: {fileID: 1979224537}
   m_Layer: 0
   m_Name: Floor
-  m_TagString: Untagged
+  m_TagString: FloorTag
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6425,3 +6482,4 @@ SceneRoots:
   - {fileID: 337912925}
   - {fileID: 1825276155}
   - {fileID: 446217529}
+  - {fileID: 446369392}
