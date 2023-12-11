@@ -7,17 +7,19 @@ public class EnemyBehaviour : MonoBehaviour
     private Rigidbody enemyRigidbody;
     public float destructionSpeedThreshold = 5f;
 
+
     // Start is called before the first frame update
     void Start()
     {
         // Get the Rigidbody component
         enemyRigidbody = GetComponent<Rigidbody>();
+
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+
     }
 
     void OnCollisionEnter(Collision collision)
@@ -25,10 +27,12 @@ public class EnemyBehaviour : MonoBehaviour
         // Check if the collision involves the object you want to detect
         if (collision.gameObject.CompareTag("BirdTag"))
         {
+            GameObject.Find("Enemy Count").GetComponent<EnemyCountSupport>().decrementEnemyCount(); // decrement the enemy count Label
             // Handle the collision with the enemy here
             Destroy(gameObject);
         }
-        else{
+        else
+        {
             float relativeSpeed = collision.relativeVelocity.magnitude;
 
             // Check if the relative speed is greater than the threshold
@@ -36,6 +40,7 @@ public class EnemyBehaviour : MonoBehaviour
             {
                 // Handle the collision with the ground here (destroy the enemy)
                 Debug.Log(relativeSpeed);
+                GameObject.Find("Enemy Count").GetComponent<EnemyCountSupport>().decrementEnemyCount(); // decrement the enemy count Label
                 Destroy(gameObject);
             }
         }

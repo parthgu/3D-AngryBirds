@@ -6,6 +6,7 @@ TagManager:
   tags:
   - BirdTag
   - FloorTag
+  - Enemy
   layers:
   - Default
   - TransparentFX
