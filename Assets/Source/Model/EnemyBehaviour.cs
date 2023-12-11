@@ -27,7 +27,6 @@ public class EnemyBehaviour : MonoBehaviour
         // Check if the collision involves the object you want to detect
         if (collision.gameObject.CompareTag("BirdTag"))
         {
-            GameObject.Find("Enemy Count").GetComponent<EnemyCountSupport>().decrementEnemyCount(); // decrement the enemy count Label
             // Handle the collision with the enemy here
             Destroy(gameObject);
         }
@@ -40,7 +39,6 @@ public class EnemyBehaviour : MonoBehaviour
             {
                 // Handle the collision with the ground here (destroy the enemy)
                 Debug.Log(relativeSpeed);
-                GameObject.Find("Enemy Count").GetComponent<EnemyCountSupport>().decrementEnemyCount(); // decrement the enemy count Label
                 Destroy(gameObject);
             }
         }
