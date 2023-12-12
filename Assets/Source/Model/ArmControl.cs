@@ -172,6 +172,7 @@ public class ArmControl : MonoBehaviour
         // Simulate the projectile motion and record positions
         for (int i = 0; i < pathResolution; i++)
         {
+            
             pathPoints.Add(currentPosition);
 
             // Update position and velocity using projectile motion equations
