@@ -14,6 +14,5 @@ public class BirdBehavior : MonoBehaviour
     void OnCollisionEnter(Collision collision)
     {
         armControl.isAirborne = false;
-        Debug.Log("Collision detected");
     }
 }
