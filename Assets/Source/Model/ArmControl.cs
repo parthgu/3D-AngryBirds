@@ -143,7 +143,6 @@ public class ArmControl : MonoBehaviour
         isLaunching = true;
         hasLaunched = true;
         springBackSpeed = mPowerSlider.GetSliderValue() * 7.5f;
-        Bird.transform.GetChild(0).gameObject.SetActive(false);
         launchDirection = Bird.transform.right;
         launchForce = mPowerSlider.GetSliderValue() / 3f;
         birdPathRenderer.positionCount = 0;
@@ -195,13 +194,7 @@ public class ArmControl : MonoBehaviour
     }
 
     public void initBird(){
-        Bird.transform.GetChild(0).gameObject.SetActive(true);
-        Bird.GetComponent<Rigidbody>().useGravity = false;
-        Bird.GetComponent<Rigidbody>().velocity = Vector3.zero;
-        Bird.GetComponent<Rigidbody>().angularVelocity = Vector3.zero;
-        Bird.transform.position = new Vector3(-18.25f, 6.6f, 0f);
-        Bird.transform.rotation = Quaternion.Euler(0f, 0f, 0f);
-        Bird.transform.GetChild(0).localRotation = Quaternion.Euler(0f, 0f, 0f);
+        Bird.GetComponent<BirdBehavior>().initBird();
         hasLaunched = false;
         isLaunching = false;
         isAirborne = false;
