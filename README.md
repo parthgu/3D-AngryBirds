@@ -1,10 +1,10 @@
-# Knockdown (working title)
+# Knockdown
 
 A 3D slingshot physics game built in Unity. Wind up the striker arm, send a bird flying, and knock the raccoons off the forts they have stacked out of the toy box, before you run out of shots.
 
 It started as a team final project (Team 9) for a university course in December 2023 and is being rebuilt into a small finished game. The striker arm is driven by a hand-written scene-node hierarchy with its own transform matrices and shader, rather than Unity's built-in transform parenting.
 
-"Knockdown" is a placeholder name. It lives in one constant, `GameInfo.Title` in `Assets/Source/Core/GameInfo.cs`; the menu, the browser tab and the loading screen all read it from there.
+The name lives in one constant, `GameInfo.Title` in `Assets/Source/Core/GameInfo.cs`; the menu, the browser tab and the loading screen all read it from there.
 
 ## Playing
 

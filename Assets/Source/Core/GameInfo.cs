@@ -4,7 +4,7 @@
 /// </summary>
 public static class GameInfo
 {
-    /// <summary>Working title. Change it here and nowhere else.</summary>
+    /// <summary>The game's name. Change it here and nowhere else.</summary>
     public const string Title = "KNOCKDOWN";
 
     /// <summary>Line under the title on the menu.</summary>
