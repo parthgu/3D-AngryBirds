@@ -32,9 +32,22 @@ public static class AudioSynth
         Write("impact_wood_2", Wood(1.0f), 0.85f);
         Write("impact_wood_3", Wood(1.19f), 0.85f);
         Write("impact_ground", Ground(), 0.85f);
-        Write("impact_metal", Metal(), 0.8f);
+        Write("impact_balsa_1", Balsa(1f), 0.7f);
+        Write("impact_balsa_2", Balsa(1.22f), 0.7f);
+        Write("impact_stone_1", Stone(1f), 0.85f);
+        Write("impact_stone_2", Stone(0.84f), 0.85f);
+        Write("impact_soft", Soft(), 0.75f);
         Write("impact_heavy", Heavy(), 0.9f);
-        Write("enemy_pop", EnemyPop(), 0.9f);
+        Write("break_balsa", BreakBalsa(), 0.8f);
+        Write("break_wood", BreakWood(), 0.9f);
+        Write("knockout_squeak", Squeak(), 0.85f);
+        Write("chirp_wren", Chirp(new[] { 4200f, 5200f, 4600f }, new[] { 5600f, 4300f, 6100f }, 0.07f), 0.6f);
+        Write("chirp_woodpecker", Chirp(new[] { 2600f, 2500f }, new[] { 3300f, 3100f }, 0.05f), 0.6f);
+        Write("chirp_kingfisher", Chirp(new[] { 5200f, 5000f, 4800f, 4600f }, new[] { 6400f, 6100f, 5800f, 5500f }, 0.05f), 0.55f);
+        Write("ability_flap", Flap(), 0.8f);
+        Write("ability_drill", Drill(), 0.8f);
+        Write("ability_dive", Dive(), 0.8f);
+        Write("ui_unlock", Unlock(), 0.75f);
         Write("score_tick", ScoreTick(), 0.5f);
         Write("star", Star(), 0.8f);
         Write("win", Win(), 0.85f);
@@ -214,22 +227,6 @@ public static class AudioSynth
         return b;
     }
 
-    // Tin: partials that do not line up harmonically, ringing a little longer.
-    static float[] Metal()
-    {
-        var b = Buffer(0.45f);
-        float[] f = { 780f, 1320f, 2190f, 3170f, 4410f };
-        float[] l = { 0.8f, 1f, 0.6f, 0.4f, 0.22f };
-        float[] d = { 0.11f, 0.09f, 0.07f, 0.05f, 0.035f };
-        for (int i = 0; i < f.Length; i++)
-        {
-            float decay = d[i];
-            AddTone(b, 0f, 0.42f, f[i], f[i] * 0.995f, l[i], t => Decay(t, decay));
-        }
-        AddNoise(b, 0f, 0.02f, 2000f, 9000f, 0.6f, t => Decay(t, 0.004f));
-        return b;
-    }
-
     static float[] Heavy()
     {
         var b = Buffer(0.7f);
@@ -240,27 +237,154 @@ public static class AudioSynth
         return b;
     }
 
-    // A bot going out: a falling electric chirp, then a springy pop and a few sparkles.
-    static float[] EnemyPop()
+    // Balsa: a thin, hollow tick, higher and shorter than wood.
+    static float[] Balsa(float pitch)
+    {
+        var b = Buffer(0.14f);
+        AddTone(b, 0f, 0.12f, 820f * pitch, 800f * pitch, 0.8f, t => Decay(t, 0.022f));
+        AddTone(b, 0f, 0.08f, 2150f * pitch, 2100f * pitch, 0.4f, t => Decay(t, 0.012f));
+        AddNoise(b, 0f, 0.03f, 1800f, 7000f, 0.6f, t => Decay(t, 0.005f));
+        return b;
+    }
+
+    // Stone: a dull, heavy clack with almost no ring.
+    static float[] Stone(float pitch)
+    {
+        var b = Buffer(0.3f);
+        AddTone(b, 0f, 0.25f, 210f * pitch, 180f * pitch, 1f, t => Decay(t, 0.035f));
+        AddTone(b, 0f, 0.12f, 610f * pitch, 590f * pitch, 0.45f, t => Decay(t, 0.015f));
+        AddNoise(b, 0f, 0.12f, 300f, 2600f, 0.9f, t => Decay(t, 0.02f));
+        AddNoise(b, 0f, 0.25f, 60f, 400f, 0.5f, t => Decay(t, 0.06f));
+        return b;
+    }
+
+    // Something soft being bumped: a padded thump.
+    static float[] Soft()
+    {
+        var b = Buffer(0.2f);
+        AddTone(b, 0f, 0.18f, 230f, 120f, 1f, t => Attack(t, 0.004f) * Decay(t, 0.04f), Rate, 0.6f);
+        AddNoise(b, 0f, 0.06f, 200f, 1200f, 0.4f, t => Decay(t, 0.015f));
+        return b;
+    }
+
+    // Balsa giving way: a dry snap and a scatter of light pieces.
+    static float[] BreakBalsa()
+    {
+        var b = Buffer(0.38f);
+        AddNoise(b, 0f, 0.05f, 1500f, 9000f, 1f, t => Decay(t, 0.008f));
+        AddTone(b, 0f, 0.1f, 1250f, 700f, 0.7f, t => Decay(t, 0.02f));
+        for (int i = 0; i < 6; i++)
+        {
+            float at = 0.03f + 0.045f * i + (float)sRandom.NextDouble() * 0.02f;
+            float f = 900f + (float)sRandom.NextDouble() * 1400f;
+            AddTone(b, at, 0.08f, f, f * 0.95f, 0.3f, t => Decay(t, 0.014f));
+            AddNoise(b, at, 0.02f, 2000f, 8000f, 0.25f, t => Decay(t, 0.004f));
+        }
+        return b;
+    }
+
+    // Wood splitting: a crack, a low knock, and pieces clattering down.
+    static float[] BreakWood()
     {
         var b = Buffer(0.55f);
-        int n = Mathf.RoundToInt(0.14f * Rate);
-        double phase = 0, mod = 0;
+        AddNoise(b, 0f, 0.09f, 500f, 5000f, 1f, t => Decay(t, 0.016f));
+        AddTone(b, 0f, 0.2f, 300f, 170f, 0.9f, t => Decay(t, 0.05f), Rate, 0.5f);
+        AddTone(b, 0f, 0.12f, 760f, 600f, 0.4f, t => Decay(t, 0.03f));
+        for (int i = 0; i < 5; i++)
+        {
+            float at = 0.07f + 0.075f * i + (float)sRandom.NextDouble() * 0.03f;
+            float f = 330f + (float)sRandom.NextDouble() * 420f;
+            AddTone(b, at, 0.14f, f, f * 0.97f, 0.42f, t => Decay(t, 0.03f));
+            AddTone(b, at, 0.08f, f * 2.7f, f * 2.65f, 0.16f, t => Decay(t, 0.015f));
+            AddNoise(b, at, 0.03f, 800f, 5000f, 0.25f, t => Decay(t, 0.006f));
+        }
+        return b;
+    }
+
+    // A squeaky toy let go: the pitch jumps up, wobbles and drops, then a soft pop.
+    static float[] Squeak()
+    {
+        var b = Buffer(0.5f);
+        int n = Mathf.RoundToInt(0.26f * Rate);
+        double phase = 0;
         for (int i = 0; i < n; i++)
         {
             float t = i / (float)Rate;
-            float f = Mathf.Lerp(1500f, 260f, Mathf.Pow(t / 0.14f, 0.6f));
-            mod += 95.0 / Rate;
+            float k = t / 0.26f;
+            float f = Mathf.Lerp(900f, 1900f, Mathf.Sin(k * Mathf.PI)) * (1f + 0.04f * Mathf.Sin(t * Tau * 38f));
             phase += f / Rate;
-            float square = Mathf.Sign(Mathf.Sin((float)(mod * Tau)));
-            b[i] += Mathf.Sin((float)(phase * Tau) + square * 0.9f) * 0.7f * Attack(t, 0.004f) * Decay(t, 0.09f);
+            float wave = Mathf.Sin((float)(phase * Tau)) + 0.35f * Mathf.Sin((float)(phase * Tau * 2.0)) + 0.15f * Mathf.Sin((float)(phase * Tau * 3.0));
+            b[i] += wave * 0.6f * Attack(t, 0.008f) * Mathf.Sin(k * Mathf.PI);
         }
-        AddTone(b, 0.11f, 0.3f, 360f, 760f, 0.9f, t => Attack(t, 0.004f) * Decay(t, 0.06f), Rate, 0.3f);
-        AddTone(b, 0.11f, 0.4f, 220f, 205f, 0.3f, t => Decay(t, 0.1f) * (0.5f + 0.5f * Mathf.Sin(t * Tau * 28f)));
-        AddNoise(b, 0.11f, 0.06f, 1200f, 8000f, 0.5f, t => Decay(t, 0.012f));
-        float[] pings = { 2637f, 3136f, 3951f };
-        for (int i = 0; i < pings.Length; i++)
-            AddTone(b, 0.15f + 0.05f * i, 0.25f, pings[i], pings[i], 0.22f, t => Decay(t, 0.06f));
+        AddTone(b, 0.25f, 0.2f, 420f, 880f, 0.7f, t => Attack(t, 0.004f) * Decay(t, 0.05f), Rate, 0.3f);
+        AddNoise(b, 0.25f, 0.05f, 1000f, 6000f, 0.35f, t => Decay(t, 0.012f));
+        return b;
+    }
+
+    // A bird call: a run of short whistled notes, each gliding from one pitch to another.
+    static float[] Chirp(float[] from, float[] to, float noteSeconds)
+    {
+        float gap = noteSeconds * 0.45f;
+        var b = Buffer(from.Length * (noteSeconds + gap) + 0.05f);
+        for (int i = 0; i < from.Length; i++)
+        {
+            float at = i * (noteSeconds + gap);
+            float len = noteSeconds;
+            AddTone(b, at, len, from[i], to[i], 0.8f, t => Mathf.Sin(Mathf.Clamp01(t / len) * Mathf.PI));
+            AddTone(b, at, len, from[i] * 2f, to[i] * 2f, 0.15f, t => Mathf.Sin(Mathf.Clamp01(t / len) * Mathf.PI));
+        }
+        return b;
+    }
+
+    // One hard wing-beat: a soft thump of air and a quick flutter after it.
+    static float[] Flap()
+    {
+        var b = Buffer(0.4f);
+        float[] starts = { 0f, 0.11f, 0.19f };
+        float[] levels = { 1f, 0.5f, 0.3f };
+        for (int i = 0; i < starts.Length; i++)
+        {
+            AddNoise(b, starts[i], 0.12f, 250f, 1400f, levels[i], t => Mathf.Sin(Mathf.Clamp01(t / 0.12f) * Mathf.PI), Rate, 3000f);
+            AddTone(b, starts[i], 0.1f, 160f, 90f, levels[i] * 0.5f, t => Decay(t, 0.03f));
+        }
+        return b;
+    }
+
+    // Drumming on wood: a fast roll of knocks that speeds up, over a low whir.
+    static float[] Drill()
+    {
+        var b = Buffer(1.3f);
+        float at = 0f;
+        float interval = 0.07f;
+        while (at < 1.2f)
+        {
+            float level = Mathf.Lerp(1f, 0.55f, at / 1.2f);
+            AddTone(b, at, 0.05f, 620f, 560f, level, t => Decay(t, 0.012f));
+            AddTone(b, at, 0.03f, 1700f, 1600f, level * 0.4f, t => Decay(t, 0.006f));
+            AddNoise(b, at, 0.015f, 1000f, 6000f, level * 0.5f, t => Decay(t, 0.003f));
+            at += interval;
+            interval = Mathf.Max(0.034f, interval * 0.93f);
+        }
+        AddTone(b, 0f, 1.25f, 110f, 190f, 0.25f, t => Mathf.Sin(Mathf.Clamp01(t / 1.25f) * Mathf.PI));
+        return b;
+    }
+
+    // A plunge: a whistle falling fast with a rush of air behind it.
+    static float[] Dive()
+    {
+        var b = Buffer(0.6f);
+        AddTone(b, 0f, 0.5f, 3200f, 700f, 0.7f, t => Attack(t, 0.02f) * Decay(t, 0.22f), Rate, 0.6f);
+        AddTone(b, 0f, 0.5f, 3260f, 720f, 0.3f, t => Attack(t, 0.02f) * Decay(t, 0.2f), Rate, 0.6f);
+        AddNoise(b, 0f, 0.55f, 600f, 1200f, 0.6f, t => Mathf.Sin(Mathf.Clamp01(t / 0.55f) * Mathf.PI), Rate, 5000f);
+        return b;
+    }
+
+    // A level opening: two bright notes a fifth apart.
+    static float[] Unlock()
+    {
+        var b = Buffer(0.9f);
+        Bell(b, 0f, Midi(79f), 0.6f, 0.2f);
+        Bell(b, 0.12f, Midi(86f), 0.7f, 0.3f);
         return b;
     }
 
