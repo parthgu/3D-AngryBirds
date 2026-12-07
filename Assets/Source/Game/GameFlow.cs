@@ -25,6 +25,8 @@ public struct ImpactInfo
     /// <summary>0 for a tap, 1 for the hardest hit the game expects.</summary>
     public float strength;
     public SurfaceKind surface;
+    /// <summary>The block material that was hit, when a block was involved.</summary>
+    public BlockMaterialDefinition material;
     public bool fromProjectile;
 }
 
@@ -40,8 +42,12 @@ public class GameFlow : MonoBehaviour
 
     /// <summary>Set before a scene reload so Retry drops straight into play instead of the menu.</summary>
     static bool sSkipTitleOnLoad;
+    /// <summary>Set before a scene reload so the menu opens on the level list.</summary>
+    static bool sOpenLevelsOnLoad;
+    /// <summary>Which level to build. Survives the scene reload; -1 until the first load picks one.</summary>
+    static int sLevelIndex = -1;
 
-    [SerializeField] LevelDefinition level;
+    [SerializeField] LevelCatalog catalog;
     [SerializeField] LevelBuilder builder;
     [SerializeField] Launcher launcher;
 
@@ -59,7 +65,13 @@ public class GameFlow : MonoBehaviour
 
     public GamePhase Phase { get; private set; } = GamePhase.Title;
     public bool Paused { get; private set; }
-    public LevelDefinition Level { get { return level; } }
+    public LevelCatalog Catalog { get { return catalog; } }
+    public int LevelIndex { get; private set; }
+    public LevelDefinition Level { get { return catalog[LevelIndex]; } }
+    public bool HasNextLevel { get { return LevelIndex + 1 < catalog.Count; } }
+    /// <summary>True when the menu should open straight on the level list (coming back from a level).</summary>
+    public bool OpenLevelsOnStart { get; private set; }
+    public int BlocksBroken { get; private set; }
     public int Score { get; private set; }
     public int ShotsLeft { get; private set; }
     public int ShotsTotal { get; private set; }
@@ -80,10 +92,14 @@ public class GameFlow : MonoBehaviour
     public event Action<ImpactInfo> Impact;
     /// <summary>Enemy, points awarded, and its place in this shot's chain (1 = first).</summary>
     public event Action<Enemy, int, int> EnemyDefeated;
+    /// <summary>The block, where it broke, and whether the projectile broke it.</summary>
+    public event Action<Block, Vector3, bool> BlockBroken;
+    public event Action<Projectile> AbilityUsed;
     /// <summary>Raised just before the scene is reloaded, so the UI can fade out.</summary>
     public event Action Leaving;
 
     int mChain;
+    float mScheduledAbility = -1f;
     float mHitStopUntil;
     float mSlowMoUntil;
     bool mLeaving;
@@ -93,12 +109,16 @@ public class GameFlow : MonoBehaviour
     {
         Instance = this;
         Time.timeScale = 1f;
-        ShotsTotal = ShotsLeft = level.shots.Count;
+        if (sLevelIndex < 0) sLevelIndex = Mathf.Min(SaveData.LastLevel, HighestUnlocked());
+        LevelIndex = Mathf.Clamp(sLevelIndex, 0, catalog.Count - 1);
+        ShotsTotal = ShotsLeft = Level.shots.Count;
+        OpenLevelsOnStart = sOpenLevelsOnLoad;
+        sOpenLevelsOnLoad = false;
     }
 
     void Start()
     {
-        builder.Build(level);
+        builder.Build(Level);
         EnemiesTotal = EnemiesLeft = builder.EnemyCount;
         EnemiesChanged?.Invoke();
         ShotsChanged?.Invoke();
@@ -119,6 +139,7 @@ public class GameFlow : MonoBehaviour
     {
         float scale = 1f;
         float now = Time.unscaledTime;
+        if (TimeScaleOverride > 0f) scale = TimeScaleOverride;
         if (now < mSlowMoUntil) scale = 0.3f;
         if (now < mHitStopUntil) scale = 0.05f;
         if (Paused) scale = 0f;
@@ -155,18 +176,56 @@ public class GameFlow : MonoBehaviour
     }
 
     /// <summary>Reloads the level and goes straight back into play.</summary>
-    public void Restart() { Leave(true); }
+    public void Restart() { Leave(true, false); }
 
     /// <summary>Reloads the level and shows the menu.</summary>
-    public void GoToTitle() { Leave(false); }
+    public void GoToTitle() { Leave(false, false); }
+
+    /// <summary>Reloads and shows the menu with the level list open.</summary>
+    public void GoToLevels() { Leave(false, true); }
+
+    /// <summary>Starts the given level, reloading the scene if it is not the one already built.</summary>
+    public void PlayLevel(int index)
+    {
+        if (!IsUnlocked(index)) return;
+        if (index == LevelIndex && Phase == GamePhase.Title)
+        {
+            SaveData.LastLevel = index;
+            StartRun();
+            return;
+        }
+        sLevelIndex = index;
+        SaveData.LastLevel = index;
+        Leave(true, false);
+    }
+
+    public void NextLevel()
+    {
+        if (HasNextLevel) PlayLevel(LevelIndex + 1);
+    }
+
+    /// <summary>The first level is always open; each later one opens when the one before it is cleared.</summary>
+    public bool IsUnlocked(int index)
+    {
+        if (index <= 0) return index == 0;
+        if (index >= catalog.Count) return false;
+        return SaveData.BestStars(catalog[index - 1].id) > 0;
+    }
+
+    public int HighestUnlocked()
+    {
+        int index = 0;
+        while (index + 1 < catalog.Count && SaveData.BestStars(catalog[index].id) > 0) index++;
+        return index;
+    }
 
     public void Win()
     {
         if (Phase == GamePhase.Won || Phase == GamePhase.Lost || Phase == GamePhase.Title) return;
-        ShotBonus = ShotsLeft * level.unusedShotBonus;
+        ShotBonus = ShotsLeft * Level.unusedShotBonus;
         Score += ShotBonus;
-        Stars = level.StarsFor(Score, true);
-        NewBest = SaveData.RecordResult(level.id, Score, Stars);
+        Stars = Level.StarsFor(Score, true);
+        NewBest = SaveData.RecordResult(Level.id, Score, Stars);
         SetPhase(GamePhase.Won);
     }
 
@@ -178,11 +237,13 @@ public class GameFlow : MonoBehaviour
         SetPhase(GamePhase.Lost);
     }
 
-    void Leave(bool skipTitle)
+    void Leave(bool skipTitle, bool openLevels)
     {
         if (mLeaving) return;
         mLeaving = true;
         sSkipTitleOnLoad = skipTitle;
+        sOpenLevelsOnLoad = openLevels;
+        if (sLevelIndex < 0) sLevelIndex = LevelIndex;
         StartCoroutine(LeaveRoutine());
     }
 
@@ -207,7 +268,7 @@ public class GameFlow : MonoBehaviour
     void LoadNextShot()
     {
         int index = ShotsTotal - ShotsLeft;
-        launcher.Load(level.shots[index]);
+        launcher.Load(Level.shots[index]);
         SetPhase(GamePhase.Aiming);
     }
 
@@ -216,6 +277,8 @@ public class GameFlow : MonoBehaviour
     {
         if (Phase != GamePhase.Aiming) return;
         ActiveProjectile = projectile;
+        projectile.WorldQuiet = () => builder.IsSettled;
+        projectile.QuietSeconds = missSeconds;
         ShotsLeft--;
         mChain = 0;
         ShotsChanged?.Invoke();
@@ -226,13 +289,8 @@ public class GameFlow : MonoBehaviour
 
     IEnumerator ShotRoutine(Projectile projectile)
     {
-        // The shot is over when the projectile is spent, or sooner if it has landed and
-        // nothing it could still affect is moving (a miss rolling away across the grass).
-        while (projectile != null && !projectile.IsSpent && EnemiesLeft > 0)
-        {
-            if (projectile.TimeSinceHit > missSeconds && builder.IsSettled) break;
-            yield return null;
-        }
+        // The projectile decides when it is spent, on the physics step.
+        while (projectile != null && !projectile.IsSpent && EnemiesLeft > 0) yield return null;
 
         SetPhase(GamePhase.Settling);
         float waited = 0f;
@@ -295,16 +353,59 @@ public class GameFlow : MonoBehaviour
         Win();
     }
 
+    public void ReportBlockBroken(Block block, Vector3 at, bool byProjectile)
+    {
+        BlockBroken?.Invoke(block, at, byProjectile);
+        if (Phase == GamePhase.Title || Phase == GamePhase.Won || Phase == GamePhase.Lost) return;
+        BlocksBroken++;
+        int points = block.Definition.material.breakScore;
+        if (points <= 0) return;
+        Score += points;
+        ScoreAdded?.Invoke(Score, points, at, false);
+        if (byProjectile) HitStop(0.035f);
+    }
+
     public void ReportBlockToppled(Block block)
     {
         if (Phase == GamePhase.Title || Phase == GamePhase.Won || Phase == GamePhase.Lost) return;
-        int points = block.Definition.toppleScore;
+        int points = block.Definition.material.toppleScore;
         if (points <= 0) return;
         Score += points;
         ScoreAdded?.Invoke(Score, points, block.transform.position, false);
     }
 
+    // ---- The ability ----------------------------------------------------------
+
+    /// <summary>Uses the flying projectile's ability. A tap during flight calls this.</summary>
+    public bool TriggerAbility()
+    {
+        if (Paused || Phase != GamePhase.Flying || ActiveProjectile == null) return false;
+        if (!ActiveProjectile.UseAbility()) return false;
+        AbilityUsed?.Invoke(ActiveProjectile);
+        return true;
+    }
+
+    /// <summary>
+    /// Uses the ability once the shot now on the tee has flown for the given time. It is applied on
+    /// the physics step, so a recorded shot plays back the same way every time.
+    /// </summary>
+    public void ScheduleAbility(float flightSeconds)
+    {
+        mScheduledAbility = flightSeconds;
+    }
+
+    void FixedUpdate()
+    {
+        if (mScheduledAbility < 0f || Phase != GamePhase.Flying || ActiveProjectile == null) return;
+        if (ActiveProjectile.FlightTime < mScheduledAbility) return;
+        mScheduledAbility = -1f;
+        TriggerAbility();
+    }
+
     // ---- Time ---------------------------------------------------------------
+
+    /// <summary>While above zero, the game runs at this speed: slow while a tap is being taught, fast for the level prover.</summary>
+    public float TimeScaleOverride { get; set; }
 
     /// <summary>Freezes the action for a few frames so a hit lands.</summary>
     public void HitStop(float seconds)

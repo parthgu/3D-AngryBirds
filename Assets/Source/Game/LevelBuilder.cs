@@ -64,6 +64,7 @@ public class LevelBuilder : MonoBehaviour
             float limit = settledSpeed * settledSpeed;
             for (int i = 0; i < mBlocks.Count; i++)
             {
+                if (mBlocks[i] == null) continue;   // broken
                 Rigidbody body = mBlocks[i].Body;
                 if (!body.IsSleeping() && body.linearVelocity.sqrMagnitude > limit) return false;
             }
@@ -76,6 +77,19 @@ public class LevelBuilder : MonoBehaviour
         }
     }
 
+    /// <summary>True when the physics engine has put every block and target to sleep: nothing will move until hit.</summary>
+    public bool IsAtRest
+    {
+        get
+        {
+            for (int i = 0; i < mBlocks.Count; i++)
+                if (mBlocks[i] != null && !mBlocks[i].Body.IsSleeping()) return false;
+            for (int i = 0; i < mEnemies.Count; i++)
+                if (mEnemies[i] != null && !mEnemies[i].Body.IsSleeping()) return false;
+            return true;
+        }
+    }
+
     void Update()
     {
         if (Time.time < mNextToppleCheck) return;
@@ -84,7 +98,7 @@ public class LevelBuilder : MonoBehaviour
         if (flow == null) return;
         for (int i = 0; i < mBlocks.Count; i++)
         {
-            if (mBlocks[i].CheckToppled()) flow.ReportBlockToppled(mBlocks[i]);
+            if (mBlocks[i] != null && mBlocks[i].CheckToppled()) flow.ReportBlockToppled(mBlocks[i]);
         }
     }
 }

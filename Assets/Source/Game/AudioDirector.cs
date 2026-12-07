@@ -23,9 +23,10 @@ public class AudioDirector : MonoBehaviour
     [SerializeField] AudioClip reload;
     [SerializeField] AudioClip[] impactWood;
     [SerializeField] AudioClip impactGround;
-    [SerializeField] AudioClip impactMetal;
+    [SerializeField] AudioClip impactSoft;
     [SerializeField] AudioClip impactHeavy;
-    [SerializeField] AudioClip enemyPop;
+    [Tooltip("Used when a target's definition has no knock-out sound of its own.")]
+    [SerializeField] AudioClip knockoutFallback;
     [SerializeField] AudioClip scoreTick;
     [SerializeField] AudioClip star;
     [SerializeField] AudioClip win;
@@ -49,6 +50,8 @@ public class AudioDirector : MonoBehaviour
     float mWindowStart;
     int mWindowCount;
     int mLastPowerStep;
+    float mBreakWindowStart;
+    int mBreakWindowCount;
     float mWindLevel;
 
     public float MusicGain { get; private set; }
@@ -86,6 +89,8 @@ public class AudioDirector : MonoBehaviour
         flow.PausedChanged += OnPausedChanged;
         flow.Impact += OnImpact;
         flow.EnemyDefeated += OnEnemyDefeated;
+        flow.BlockBroken += OnBlockBroken;
+        flow.AbilityUsed += OnAbilityUsed;
         launcher.Fired += OnFired;
         launcher.Loading += OnLoading;
         launcher.AimChanged += OnAimChanged;
@@ -97,6 +102,8 @@ public class AudioDirector : MonoBehaviour
         flow.PausedChanged -= OnPausedChanged;
         flow.Impact -= OnImpact;
         flow.EnemyDefeated -= OnEnemyDefeated;
+        flow.BlockBroken -= OnBlockBroken;
+        flow.AbilityUsed -= OnAbilityUsed;
         launcher.Fired -= OnFired;
         launcher.Loading -= OnLoading;
         launcher.AimChanged -= OnAimChanged;
@@ -171,6 +178,7 @@ public class AudioDirector : MonoBehaviour
 
     public void PlayClick() { Play(uiClick, 0.8f, Random.Range(0.97f, 1.03f)); }
     public void PlayBack() { Play(uiBack, 0.8f); }
+    public void PlayPrompt() { Play(scoreTick, 0.6f, 1.2f); }
     public void PlayScoreTick(float progress) { Play(scoreTick, 0.45f, Mathf.Lerp(0.9f, 1.5f, progress)); }
     // One, two, three steps up a major scale, then the fifth for a new best.
     static readonly float[] sStarPitch = { 1f, 1.1225f, 1.2599f, 1.4983f };
@@ -191,30 +199,44 @@ public class AudioDirector : MonoBehaviour
         float volume = Mathf.Lerp(0.18f, 1f, info.strength);
         float pitch = Mathf.Lerp(1.25f, 0.82f, info.strength) * Random.Range(0.92f, 1.08f);
         AudioClip clip;
-        switch (info.surface)
-        {
-            case SurfaceKind.Ground:
-                clip = impactGround;
-                break;
-            case SurfaceKind.Metal:
-                clip = impactMetal;
-                break;
-            default:
-                clip = impactWood != null && impactWood.Length > 0 ? impactWood[Random.Range(0, impactWood.Length)] : null;
-                break;
-        }
+        if (info.material != null && info.material.impactSounds != null && info.material.impactSounds.Length > 0)
+            clip = info.material.impactSounds[Random.Range(0, info.material.impactSounds.Length)];
+        else if (info.surface == SurfaceKind.Ground) clip = impactGround;
+        else if (info.surface == SurfaceKind.Soft) clip = impactSoft;
+        else clip = impactWood != null && impactWood.Length > 0 ? impactWood[Random.Range(0, impactWood.Length)] : null;
         Play(clip, volume, pitch);
         if (info.fromProjectile && info.strength > 0.45f) Play(impactHeavy, info.strength, Random.Range(0.95f, 1.05f));
     }
 
     void OnEnemyDefeated(Enemy enemy, int points, int chain)
     {
-        Play(enemyPop, 1f, 1f + 0.08f * Mathf.Min(chain - 1, 6));
+        AudioClip clip = enemy.Definition.knockoutSound != null ? enemy.Definition.knockoutSound : knockoutFallback;
+        Play(clip, 1f, 1f + 0.08f * Mathf.Min(chain - 1, 6));
+    }
+
+    void OnBlockBroken(Block block, Vector3 at, bool byProjectile)
+    {
+        if (Time.unscaledTime - mBreakWindowStart > 0.1f)
+        {
+            mBreakWindowStart = Time.unscaledTime;
+            mBreakWindowCount = 0;
+        }
+        if (mBreakWindowCount >= 3) return;
+        mBreakWindowCount++;
+        // Bigger blocks break lower.
+        float pitch = Mathf.Lerp(1.25f, 0.85f, Mathf.InverseLerp(0.5f, 6f, block.Definition.Volume)) * Random.Range(0.94f, 1.06f);
+        Play(block.Definition.material.breakSound, byProjectile ? 1f : 0.7f, pitch);
+    }
+
+    void OnAbilityUsed(Projectile projectile)
+    {
+        Play(projectile.Definition.abilitySound, 0.95f);
     }
 
     void OnFired(Projectile projectile, Vector3 velocity)
     {
         Play(launch, Mathf.Lerp(0.7f, 1f, launcher.Power), Mathf.Lerp(1.1f, 0.92f, launcher.Power));
+        Play(projectile.Definition.launchSound, 0.8f, Random.Range(0.96f, 1.05f));
     }
 
     void OnLoading(Projectile projectile)

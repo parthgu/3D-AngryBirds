@@ -68,6 +68,7 @@ public class TrajectoryPreview : MonoBehaviour
         Vector3 gravity = Physics.gravity;
         float dt = Time.fixedDeltaTime;
         int steps = Mathf.CeilToInt(maxSeconds / dt);
+        float radius = launcher.LoadedDefinition != null ? launcher.LoadedDefinition.radius * 0.8f : castRadius;
 
         float travelled = 0f;
         float nextDotAt = Mathf.Repeat(Time.unscaledTime * flowSpeed, dotSpacing) + 1.2f;
@@ -83,7 +84,7 @@ public class TrajectoryPreview : MonoBehaviour
             Vector3 step = velocity * dt;
             float length = step.magnitude;
 
-            if (travelled > 2.5f && Physics.SphereCast(position, castRadius, step / length, out hit, length, ~0, QueryTriggerInteraction.Ignore))
+            if (travelled > 2.5f && Physics.SphereCast(position, radius, step / length, out hit, length, ~0, QueryTriggerInteraction.Ignore))
             {
                 landed = true;
                 break;

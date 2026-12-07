@@ -27,6 +27,10 @@ public class CameraDirector : MonoBehaviour
     [Tooltip("Narrower screens widen the lens until at least this much is visible side to side.")]
     [SerializeField] float minHorizontalFov = 58f;
     [SerializeField] float maxFieldOfView = 82f;
+    [Tooltip("The aim view zooms in on small levels, but never tighter than this.")]
+    [SerializeField] float minAimFieldOfView = 34f;
+    [Tooltip("How much wider than the level the aim view is kept.")]
+    [SerializeField] float aimFill = 1.5f;
 
     [Header("Title")]
     [SerializeField] float titleOrbitSpeed = 5f;
@@ -131,9 +135,12 @@ public class CameraDirector : MonoBehaviour
     {
         if (info.fromProjectile && !mResultLocked && flow.Phase == GamePhase.Flying)
         {
-            // First contact: settle on what was hit.
+            // First contact: settle on what was hit, or on where a miss came down.
             mResultLocked = true;
-            ChooseResultShot(info.point);
+            Bounds town = builder.ContentBounds;
+            town.Expand(6f);
+            if (info.material == null && !town.Contains(info.point)) ShowMiss(info.point);
+            else ChooseResultShot(info.point);
             UpdateResult(0f);
             Go(resultCamera, 0.9f);
         }
@@ -185,6 +192,28 @@ public class CameraDirector : MonoBehaviour
         mResultFocus = focus;
         mResultAngle = bestAngle;
         mResultDistance = bestDistance;
+    }
+
+    // A miss: look at where the shot landed from behind it, far enough back that the
+    // nearest structure is in frame too, so the player can see how far off they were.
+    void ShowMiss(Vector3 landing)
+    {
+        Bounds bounds = builder.ContentBounds;
+        Vector3 nearest = bounds.ClosestPoint(landing);
+        float gap = Vector3.Distance(new Vector3(landing.x, 0f, landing.z), new Vector3(nearest.x, 0f, nearest.z));
+        Vector3 focus = Vector3.Lerp(landing, nearest, 0.35f);
+        focus.y = 2f;
+
+        // Stand on the far side of the landing spot from the town, so both are in view.
+        Vector3 away = landing - nearest;
+        away.y = 0f;
+        if (away.sqrMagnitude < 1f) away = -mShotDirection;
+        away.Normalize();
+        Vector3 blend = (away * 0.6f - mShotDirection * 0.4f).normalized;
+
+        mResultFocus = focus;
+        mResultAngle = Mathf.Atan2(blend.z, blend.x) * Mathf.Rad2Deg;
+        mResultDistance = Mathf.Clamp(gap * 0.9f + 18f, 22f, 60f);
     }
 
     static int Blockers(Vector3 from, Vector3 to)
@@ -247,7 +276,13 @@ public class CameraDirector : MonoBehaviour
             vertical = Mathf.Min(maxFieldOfView, Camera.HorizontalToVerticalFieldOfView(minHorizontalFov, aspect));
 
         titleCamera.Lens.FieldOfView = vertical;
-        aimCamera.Lens.FieldOfView = vertical;
+        // A small level is drawn larger: narrow the aim lens until the level fills the view,
+        // without going so tight that the top of a lobbed arc leaves the frame.
+        Bounds bounds = builder.ContentBounds;
+        float distance = Vector3.Distance(aimCamera.transform.position, bounds.center);
+        float needed = 2f * Mathf.Atan(bounds.extents.magnitude * aimFill / Mathf.Max(1f, distance)) * Mathf.Rad2Deg;
+        float fitted = Mathf.Max(Camera.HorizontalToVerticalFieldOfView(needed, aspect), minAimFieldOfView);
+        aimCamera.Lens.FieldOfView = Mathf.Min(vertical, fitted);
         followCamera.Lens.FieldOfView = vertical + 5f;
         resultCamera.Lens.FieldOfView = vertical;
     }
@@ -270,7 +305,10 @@ public class CameraDirector : MonoBehaviour
         Quaternion turn = Quaternion.Euler(0f, launcher.Yaw * aimYawFollow, 0f);
         Vector3 basePosition = launcher.BasePosition;
         Vector3 position = basePosition + turn * new Vector3(aimOffset.x, aimOffset.y, aimOffset.z);
-        Vector3 lookAt = basePosition + Quaternion.Euler(0f, launcher.Yaw * 0.85f, 0f) * aimLookOffset;
+        // Look toward the middle of the level rather than a fixed point down the range.
+        Vector3 toLevel = builder.ContentBounds.center - basePosition;
+        Vector3 look = new Vector3(Mathf.Lerp(aimLookOffset.x, toLevel.x, 0.6f), aimLookOffset.y, 0f);
+        Vector3 lookAt = basePosition + Quaternion.Euler(0f, launcher.Yaw * 0.85f, 0f) * look;
         Quaternion rotation = Quaternion.LookRotation(lookAt - position, Vector3.up);
 
         Transform t = aimCamera.transform;

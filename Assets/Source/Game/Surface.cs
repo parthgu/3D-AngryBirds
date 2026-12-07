@@ -9,9 +9,9 @@ public class Surface : MonoBehaviour
     public static SurfaceKind Of(Collider collider)
     {
         if (collider == null) return SurfaceKind.Ground;
-        if (collider.TryGetComponent(out Block block)) return block.Definition.surface;
+        if (collider.TryGetComponent(out Block block)) return block.Definition.Surface;
         if (collider.TryGetComponent(out Surface surface)) return surface.kind;
-        if (collider.GetComponentInParent<Enemy>() != null) return SurfaceKind.Metal;
+        if (collider.GetComponentInParent<Enemy>() != null) return SurfaceKind.Soft;
         return SurfaceKind.Ground;
     }
 }

@@ -22,10 +22,12 @@ public class Launcher : MonoBehaviour
     [Header("Tee")]
     [Tooltip("Where the projectile sits, in the turntable's space (z is forward).")]
     [SerializeField] Vector3 teeOffset = new Vector3(0f, 6.6f, 1.75f);
+    [Tooltip("Projectile radius the tee height was set for; smaller or larger ones are seated to match.")]
+    [SerializeField] float seatRadius = 0.75f;
 
     [Header("Aim")]
     [SerializeField] float maxYaw = 36f;
-    [SerializeField] float minSpeed = 12f;
+    [SerializeField] float minSpeed = 11f;
     [SerializeField] float maxSpeed = 33f;
     [Tooltip("Launch angle above the horizon at the lightest pull.")]
     [SerializeField] float softElevation = 47f;
@@ -46,6 +48,8 @@ public class Launcher : MonoBehaviour
     public bool Aiming { get; private set; }
     public bool Swinging { get; private set; }
     public Projectile Loaded { get; private set; }
+    /// <summary>What is on the tee, or what was last fired from it.</summary>
+    public ProjectileDefinition LoadedDefinition { get; private set; }
     public float MaxYaw { get { return maxYaw; } }
     public float MinPowerToFire { get { return minPowerToFire; } }
     public bool CanAim { get { return Loaded != null && !Swinging; } }
@@ -61,13 +65,20 @@ public class Launcher : MonoBehaviour
     float mTargetYaw;
     float mTargetPower;
     float mBend;
+    float mSeatLift;
 
     Quaternion AimRotation { get { return Quaternion.Euler(0f, Yaw, 0f); } }
 
     /// <summary>World position of the projectile on the tee for the current aim.</summary>
     public Vector3 TeePosition
     {
-        get { return turntable.transform.position + AimRotation * new Vector3(teeOffset.z, teeOffset.y, -teeOffset.x); }
+        get { return turntable.transform.position + AimRotation * new Vector3(teeOffset.z, teeOffset.y + mSeatLift, -teeOffset.x); }
+    }
+
+    /// <summary>Where the projectile would sit for a given aim direction in degrees.</summary>
+    public Vector3 TeePositionFor(float yaw)
+    {
+        return turntable.transform.position + Quaternion.Euler(0f, yaw, 0f) * new Vector3(teeOffset.z, teeOffset.y + mSeatLift, -teeOffset.x);
     }
 
     /// <summary>Unit vector the range runs along when the aim is centred.</summary>
@@ -80,7 +91,7 @@ public class Launcher : MonoBehaviour
     {
         float elevation = Mathf.Lerp(softElevation, hardElevation, power);
         float speed = Mathf.Lerp(minSpeed, maxSpeed, power);
-        if (Loaded != null && Loaded.Definition != null) speed *= Loaded.Definition.speedScale;
+        if (LoadedDefinition != null) speed *= LoadedDefinition.speedScale;
         Vector3 direction = Quaternion.Euler(0f, yaw, 0f) * Quaternion.Euler(0f, 0f, elevation) * Vector3.right;
         return direction * speed;
     }
@@ -99,8 +110,10 @@ public class Launcher : MonoBehaviour
     {
         mTargetYaw = 0f;
         mTargetPower = 0f;
+        mSeatLift = definition.radius - seatRadius;
         Loaded = Instantiate(definition.prefab, TeePosition, AimRotation * Quaternion.LookRotation(Vector3.right));
         Loaded.Init(definition);
+        LoadedDefinition = definition;
         Loading?.Invoke(Loaded);
     }
 

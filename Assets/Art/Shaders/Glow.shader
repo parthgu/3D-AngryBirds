@@ -1,5 +1,5 @@
 // Unlit, optionally brighter-than-white colour for things that should read as
-// light sources: the aim dots, the bots' visors. Bloom picks up values above 1.
+// light sources: the aim dots, the shot ghost. Bloom picks up values above 1.
 Shader "Game/Glow"
 {
     Properties

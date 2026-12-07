@@ -1,6 +1,9 @@
 // Shared by Game/Toon and NodeShader, so the launcher arm (drawn with its own
 // scene-node matrices) is lit exactly like everything else in the frame.
 //
+// Define TOON_VERTEX_COLOR to multiply the base colour by the mesh's vertex colour
+// (used by Game/ToonParticle for debris).
+//
 // Define TOON_NODE_MATRIX before including this file to position vertices with
 // MyTRSMatrix (composed by SceneNode / NodePrimitive) instead of Unity's
 // object-to-world matrix.
@@ -34,6 +37,9 @@ struct ToonAttributes
 {
     float4 positionOS : POSITION;
     float3 normalOS : NORMAL;
+#ifdef TOON_VERTEX_COLOR
+    half4 color : COLOR;
+#endif
     UNITY_VERTEX_INPUT_INSTANCE_ID
 };
 
@@ -43,6 +49,9 @@ struct ToonVaryings
     float3 positionWS : TEXCOORD0;
     half3 normalWS : TEXCOORD1;
     half fogFactor : TEXCOORD2;
+#ifdef TOON_VERTEX_COLOR
+    half4 color : COLOR;
+#endif
     UNITY_VERTEX_INPUT_INSTANCE_ID
     UNITY_VERTEX_OUTPUT_STEREO
 };
@@ -76,6 +85,9 @@ ToonVaryings ToonVertex(ToonAttributes input)
     output.normalWS = normalWS;
     output.positionCS = TransformWorldToHClip(positionWS);
     output.fogFactor = ComputeFogFactor(output.positionCS.z);
+#ifdef TOON_VERTEX_COLOR
+    output.color = input.color;
+#endif
     return output;
 }
 
@@ -91,6 +103,10 @@ half4 ToonFragment(ToonVaryings input) : SV_Target
     half3 albedo = MyColor.rgb;
 #else
     half3 albedo = _BaseColor.rgb;
+#endif
+#ifdef TOON_VERTEX_COLOR
+    // Mesh particles carry their colour per vertex.
+    albedo *= input.color.rgb;
 #endif
 
     // Optional world-space checker, used to give the ground a sense of scale.
