@@ -22,7 +22,7 @@ public class BirdBehavior : MonoBehaviour
     public void initBird(){
         ps.Play();
         gameObject.GetComponent<Rigidbody>().useGravity = false;
-        gameObject.GetComponent<Rigidbody>().velocity = Vector3.zero;
+        gameObject.GetComponent<Rigidbody>().linearVelocity = Vector3.zero;
         gameObject.GetComponent<Rigidbody>().angularVelocity = Vector3.zero;
         gameObject.transform.position = new Vector3(-18.25f, 6.6f, 0f);
         gameObject.transform.rotation = Quaternion.Euler(0f, 0f, 0f);

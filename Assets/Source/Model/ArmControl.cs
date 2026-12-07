@@ -88,7 +88,7 @@ public class ArmControl : MonoBehaviour
     }
 
     void updateBirdRotation(){
-        Vector3 v = Bird.GetComponent<Rigidbody>().velocity;
+        Vector3 v = Bird.GetComponent<Rigidbody>().linearVelocity;
         float z = Mathf.Atan2(v.y, v.x) * Mathf.Rad2Deg;
         updateBirdZRotation(z);
     }
