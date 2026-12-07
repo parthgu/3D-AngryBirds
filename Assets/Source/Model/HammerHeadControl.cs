@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -14,7 +14,8 @@ public class HammerHeadControl : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    // LateUpdate, so the head follows the pose the launcher and TheWorld set this frame.
+    void LateUpdate()
     {
         updateLocation();
     }
