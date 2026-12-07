@@ -1,57 +1,60 @@
-﻿Shader "Unlit/NodeShader"
+// Draws a NodePrimitive with the matrix its SceneNode hierarchy composed for it
+// (MyTRSMatrix), instead of the object-to-world matrix Unity would supply.
+Shader "Unlit/NodeShader"
 {
-	Properties
-	{
-		_MainTex ("Texture", 2D) = "white" {}
-	}
-	SubShader
-	{
-		Tags { "RenderType"="Opaque" }
-		LOD 200
+    Properties
+    {
+        _MainTex ("Texture", 2D) = "white" {}
+    }
+    SubShader
+    {
+        Tags { "RenderType"="Opaque" "RenderPipeline"="UniversalPipeline" "Queue"="Geometry" }
+        LOD 200
 
-		Pass
-		{
-			CGPROGRAM
-			#pragma vertex vert
-			#pragma fragment frag
-						
-			#include "UnityCG.cginc"
+        Pass
+        {
+            Name "Unlit"
+            Tags { "LightMode"="UniversalForward" }
 
-			struct appdata
-			{
-				float4 vertex : POSITION;
-				float2 uv : TEXCOORD0;
-			};
+            HLSLPROGRAM
+            #pragma vertex vert
+            #pragma fragment frag
 
-			struct v2f
-			{
-				float2 uv : TEXCOORD0;
-				float4 vertex : SV_POSITION;
-			};
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
-			sampler2D _MainTex;
+            struct Attributes
+            {
+                float4 positionOS : POSITION;
+                float2 uv : TEXCOORD0;
+            };
+
+            struct Varyings
+            {
+                float4 positionCS : SV_POSITION;
+                float2 uv : TEXCOORD0;
+            };
+
+            TEXTURE2D(_MainTex);
+            SAMPLER(sampler_MainTex);
             float4x4 MyTRSMatrix;
-            fixed4 MyColor;
+            half4 MyColor;
 
-			
-			v2f vert (appdata v)
-			{
-				v2f o;
-                o.vertex = mul(MyTRSMatrix, v.vertex);
-                o.vertex = mul(UNITY_MATRIX_VP, o.vertex);
+            Varyings vert(Attributes input)
+            {
+                Varyings output;
+                float4 positionWS = mul(MyTRSMatrix, float4(input.positionOS.xyz, 1.0));
+                output.positionCS = TransformWorldToHClip(positionWS.xyz);
+                output.uv = input.uv;
+                return output;
+            }
 
-                o.uv = v.uv;
-				return o;
-			}
-			
-			fixed4 frag (v2f i) : SV_Target
-			{
-				// sample the texture
-				fixed4 col = tex2D(_MainTex, i.uv);
+            half4 frag(Varyings input) : SV_Target
+            {
+                half4 col = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv);
                 col += MyColor;
-				return col;
-			}
-			ENDCG
-		}
-	}
+                return col;
+            }
+            ENDHLSL
+        }
+    }
 }

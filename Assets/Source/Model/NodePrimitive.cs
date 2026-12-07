@@ -37,15 +37,29 @@ public class NodePrimitive: MonoBehaviour {
         transform.localRotation = q * transform.localRotation;
     }
 	
-	public void LoadShaderMatrix(ref Matrix4x4 nodeMatrix)
+    static readonly int kMatrixId = Shader.PropertyToID("MyTRSMatrix");
+    static readonly int kColorId = Shader.PropertyToID("MyColor");
+    private Renderer mRenderer;
+    private MaterialPropertyBlock mBlock;
+
+    // Hands the composed matrix to NodeShader through a property block, so every
+    // primitive keeps sharing one material asset instead of instancing its own.
+    public void LoadShaderMatrix(ref Matrix4x4 nodeMatrix)
     {
         Matrix4x4 p = Matrix4x4.TRS(Pivot, Quaternion.identity, Vector3.one);
         Matrix4x4 invP = Matrix4x4.TRS(-Pivot, Quaternion.identity, Vector3.one);
         Matrix4x4 trs = Matrix4x4.TRS(transform.localPosition, transform.localRotation, transform.localScale);
         Matrix4x4 m = nodeMatrix * p * trs * invP;
         mMatrix = m;
-        GetComponent<Renderer>().material.SetMatrix("MyTRSMatrix", m);
-        GetComponent<Renderer>().material.SetColor("MyColor", MyColor);
+
+        if (mRenderer == null)
+        {
+            mRenderer = GetComponent<Renderer>();
+            mBlock = new MaterialPropertyBlock();
+        }
+        mBlock.SetMatrix(kMatrixId, m);
+        mBlock.SetColor(kColorId, MyColor);
+        mRenderer.SetPropertyBlock(mBlock);
     }
 
     public Matrix4x4 getMatrix()
