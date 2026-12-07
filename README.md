@@ -1,5 +1,9 @@
 # Knockdown
 
+**[Play it in your browser](https://parthgu.github.io/Knockdown/)**. Nothing to install; it works with a mouse or a touchscreen.
+
+![Three shots from the game: a wren flaps up to knock a raccoon off a tall column, a woodpecker drills through a wood tower, and a kingfisher dives into a walled courtyard](docs/gameplay.gif)
+
 A 3D slingshot physics game built in Unity. Wind up the striker arm, send a bird flying, and knock the raccoons off the forts they have stacked out of the toy box, before you run out of shots.
 
 It started as a team final project (Team 9) for a university course in December 2023 and is being rebuilt into a small finished game. The striker arm is driven by a hand-written scene-node hierarchy with its own transform matrices and shader, rather than Unity's built-in transform parenting.
@@ -38,6 +42,8 @@ unity build run .                                  # play it locally in a browse
 tools/deploy-web.sh                                # build and publish to GitHub Pages
 ```
 
+The published build is at https://parthgu.github.io/Knockdown/.
+
 The build is gzip-compressed with Unity's decompression fallback, so it works from any static host, including `python3 -m http.server` in `Build/web`. The page it runs in is `Assets/WebGLTemplates/Game/index.html`; the player settings are applied by **Tools > Game > Apply Web Build Settings**.
 
 ## Project layout
@@ -57,6 +63,7 @@ The build is gzip-compressed with Unity's decompression fallback, so it works fr
 | `Assets/Prefabs` | The three birds and the raccoon |
 | `Assets/Editor/Authoring` | Tools that rebuild the block library, the cast and the levels, and `LevelProver`, which plays every level to prove it can be cleared |
 | `Assets/UI` | UI sprites and fonts |
+| `docs` | The gameplay clip shown at the top of this page, recorded from the web build |
 
 ## Levels and how they are checked
 
