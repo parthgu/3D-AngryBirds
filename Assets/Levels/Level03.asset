@@ -1,0 +1,95 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a88018647c7b4a799c9e821977f9094, type: 3}
+  m_Name: Level03
+  m_EditorClassIdentifier: Assembly-CSharp::LevelDefinition
+  id: level-03
+  displayName: Balsa Yard
+  tagline: Balsa snaps. Break what holds things up
+  abilityHints: 1
+  shots:
+  - {fileID: 11400000, guid: fc836c8d3a8e847989c04142181d5832, type: 2}
+  - {fileID: 11400000, guid: fc836c8d3a8e847989c04142181d5832, type: 2}
+  - {fileID: 11400000, guid: fc836c8d3a8e847989c04142181d5832, type: 2}
+  - {fileID: 11400000, guid: fc836c8d3a8e847989c04142181d5832, type: 2}
+  - {fileID: 11400000, guid: fc836c8d3a8e847989c04142181d5832, type: 2}
+  unusedShotBonus: 1000
+  twoStarScore: 2900
+  threeStarScore: 3750
+  blocks:
+  - block: {fileID: 11400000, guid: 865eb6736190145178c0047df6836904, type: 2}
+    position: {x: 8.45, y: 1.25, z: -7}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 865eb6736190145178c0047df6836904, type: 2}
+    position: {x: 11.55, y: 1.25, z: -7}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: f8aa9621a5d794e5e81261b2cfda9a17, type: 2}
+    position: {x: 10, y: 2.7, z: -7.7200003}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: f8aa9621a5d794e5e81261b2cfda9a17, type: 2}
+    position: {x: 10, y: 2.7, z: -6.2799997}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 865eb6736190145178c0047df6836904, type: 2}
+    position: {x: 14.450001, y: 1.25, z: 6}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 865eb6736190145178c0047df6836904, type: 2}
+    position: {x: 17.55, y: 1.25, z: 6}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: f8aa9621a5d794e5e81261b2cfda9a17, type: 2}
+    position: {x: 16, y: 2.7, z: 5.2799997}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: f8aa9621a5d794e5e81261b2cfda9a17, type: 2}
+    position: {x: 16, y: 2.7, z: 6.7200003}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 20.5, y: 1.25, z: -3}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 25.5, y: 1.25, z: -3}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 26dd405bc7ac54f57ae833a2ac1b82a3, type: 2}
+    position: {x: 23, y: 2.75, z: -3}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 26dd405bc7ac54f57ae833a2ac1b82a3, type: 2}
+    position: {x: 23, y: 3.25, z: -3}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 7, y: 1.25, z: 2.6}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 7, y: 1.25, z: 5.4}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: f8aa9621a5d794e5e81261b2cfda9a17, type: 2}
+    position: {x: 7, y: 2.7, z: 4}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 7, y: 4.15, z: 2.6}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 7, y: 4.15, z: 5.4}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: f8aa9621a5d794e5e81261b2cfda9a17, type: 2}
+    position: {x: 7, y: 5.6000004, z: 4}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  enemies:
+  - enemy: {fileID: 11400000, guid: 301680746aa724bfbbbd22c7a814eea1, type: 2}
+    position: {x: 10, y: 1, z: -7}
+    yaw: -90
+  - enemy: {fileID: 11400000, guid: 301680746aa724bfbbbd22c7a814eea1, type: 2}
+    position: {x: 16, y: 1, z: 6}
+    yaw: -90
+  - enemy: {fileID: 11400000, guid: 301680746aa724bfbbbd22c7a814eea1, type: 2}
+    position: {x: 23, y: 1, z: -3}
+    yaw: -90
+  - enemy: {fileID: 11400000, guid: 301680746aa724bfbbbd22c7a814eea1, type: 2}
+    position: {x: 7, y: 6.8, z: 4}
+    yaw: -90

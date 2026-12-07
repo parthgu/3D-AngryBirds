@@ -1,0 +1,173 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a88018647c7b4a799c9e821977f9094, type: 3}
+  m_Name: Level04
+  m_EditorClassIdentifier: Assembly-CSharp::LevelDefinition
+  id: level-04
+  displayName: Knock Knock
+  tagline: Tap to drill through wood
+  abilityHints: 1
+  shots:
+  - {fileID: 11400000, guid: 7fdf28b75ea3e45c793bbfabd65c0a1b, type: 2}
+  - {fileID: 11400000, guid: 7fdf28b75ea3e45c793bbfabd65c0a1b, type: 2}
+  - {fileID: 11400000, guid: fc836c8d3a8e847989c04142181d5832, type: 2}
+  - {fileID: 11400000, guid: fc836c8d3a8e847989c04142181d5832, type: 2}
+  - {fileID: 11400000, guid: fc836c8d3a8e847989c04142181d5832, type: 2}
+  unusedShotBonus: 1000
+  twoStarScore: 4750
+  threeStarScore: 6100
+  blocks:
+  - block: {fileID: 11400000, guid: fc93c9f1ac39940819417e0c860342a7, type: 2}
+    position: {x: 7.45, y: 1.25, z: 0}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: fc93c9f1ac39940819417e0c860342a7, type: 2}
+    position: {x: 10.55, y: 1.25, z: 0}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: fc93c9f1ac39940819417e0c860342a7, type: 2}
+    position: {x: 9, y: 1.25, z: -1.7}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: fc93c9f1ac39940819417e0c860342a7, type: 2}
+    position: {x: 9, y: 1.25, z: 1.7}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 307b40aa113d145d08a4b75df2376d0b, type: 2}
+    position: {x: 9, y: 2.7, z: -0.72}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 307b40aa113d145d08a4b75df2376d0b, type: 2}
+    position: {x: 9, y: 2.7, z: 0.72}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: fc93c9f1ac39940819417e0c860342a7, type: 2}
+    position: {x: 7.45, y: 4.15, z: 0}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: fc93c9f1ac39940819417e0c860342a7, type: 2}
+    position: {x: 10.55, y: 4.15, z: 0}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: fc93c9f1ac39940819417e0c860342a7, type: 2}
+    position: {x: 9, y: 4.15, z: -1.7}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: fc93c9f1ac39940819417e0c860342a7, type: 2}
+    position: {x: 9, y: 4.15, z: 1.7}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 307b40aa113d145d08a4b75df2376d0b, type: 2}
+    position: {x: 9, y: 5.6000004, z: -0.72}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 307b40aa113d145d08a4b75df2376d0b, type: 2}
+    position: {x: 9, y: 5.6000004, z: 0.72}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: fc93c9f1ac39940819417e0c860342a7, type: 2}
+    position: {x: 7.45, y: 7.05, z: 0}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: fc93c9f1ac39940819417e0c860342a7, type: 2}
+    position: {x: 10.55, y: 7.05, z: 0}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: fc93c9f1ac39940819417e0c860342a7, type: 2}
+    position: {x: 9, y: 7.05, z: -1.7}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: fc93c9f1ac39940819417e0c860342a7, type: 2}
+    position: {x: 9, y: 7.05, z: 1.7}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 307b40aa113d145d08a4b75df2376d0b, type: 2}
+    position: {x: 9, y: 8.5, z: -0.72}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 307b40aa113d145d08a4b75df2376d0b, type: 2}
+    position: {x: 9, y: 8.5, z: 0.72}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: fc93c9f1ac39940819417e0c860342a7, type: 2}
+    position: {x: 11.05, y: 1.25, z: 0}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: fc93c9f1ac39940819417e0c860342a7, type: 2}
+    position: {x: 14.15, y: 1.25, z: 0}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: fc93c9f1ac39940819417e0c860342a7, type: 2}
+    position: {x: 12.6, y: 1.25, z: -1.7}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: fc93c9f1ac39940819417e0c860342a7, type: 2}
+    position: {x: 12.6, y: 1.25, z: 1.7}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 307b40aa113d145d08a4b75df2376d0b, type: 2}
+    position: {x: 12.6, y: 2.7, z: -0.72}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 307b40aa113d145d08a4b75df2376d0b, type: 2}
+    position: {x: 12.6, y: 2.7, z: 0.72}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: fc93c9f1ac39940819417e0c860342a7, type: 2}
+    position: {x: 11.05, y: 4.15, z: 0}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: fc93c9f1ac39940819417e0c860342a7, type: 2}
+    position: {x: 14.15, y: 4.15, z: 0}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: fc93c9f1ac39940819417e0c860342a7, type: 2}
+    position: {x: 12.6, y: 4.15, z: -1.7}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: fc93c9f1ac39940819417e0c860342a7, type: 2}
+    position: {x: 12.6, y: 4.15, z: 1.7}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 307b40aa113d145d08a4b75df2376d0b, type: 2}
+    position: {x: 12.6, y: 5.6000004, z: -0.72}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 307b40aa113d145d08a4b75df2376d0b, type: 2}
+    position: {x: 12.6, y: 5.6000004, z: 0.72}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: fc93c9f1ac39940819417e0c860342a7, type: 2}
+    position: {x: 14.650002, y: 1.25, z: 0}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: fc93c9f1ac39940819417e0c860342a7, type: 2}
+    position: {x: 17.75, y: 1.25, z: 0}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: fc93c9f1ac39940819417e0c860342a7, type: 2}
+    position: {x: 16.2, y: 1.25, z: -1.7}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: fc93c9f1ac39940819417e0c860342a7, type: 2}
+    position: {x: 16.2, y: 1.25, z: 1.7}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 307b40aa113d145d08a4b75df2376d0b, type: 2}
+    position: {x: 16.2, y: 2.7, z: -0.72}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 307b40aa113d145d08a4b75df2376d0b, type: 2}
+    position: {x: 16.2, y: 2.7, z: 0.72}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 865eb6736190145178c0047df6836904, type: 2}
+    position: {x: 13.450001, y: 1.25, z: 11}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 865eb6736190145178c0047df6836904, type: 2}
+    position: {x: 16.55, y: 1.25, z: 11}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 307b40aa113d145d08a4b75df2376d0b, type: 2}
+    position: {x: 15, y: 2.7, z: 10.28}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 307b40aa113d145d08a4b75df2376d0b, type: 2}
+    position: {x: 15, y: 2.7, z: 11.72}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 10, y: 1.25, z: -11.4}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 10, y: 1.25, z: -8.6}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: f8aa9621a5d794e5e81261b2cfda9a17, type: 2}
+    position: {x: 10, y: 2.7, z: -10}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  enemies:
+  - enemy: {fileID: 11400000, guid: 301680746aa724bfbbbd22c7a814eea1, type: 2}
+    position: {x: 9, y: 6.8, z: 0}
+    yaw: -90
+  - enemy: {fileID: 11400000, guid: 301680746aa724bfbbbd22c7a814eea1, type: 2}
+    position: {x: 12.6, y: 3.9, z: 0}
+    yaw: -90
+  - enemy: {fileID: 11400000, guid: 301680746aa724bfbbbd22c7a814eea1, type: 2}
+    position: {x: 16.2, y: 1, z: 0}
+    yaw: -90
+  - enemy: {fileID: 11400000, guid: 301680746aa724bfbbbd22c7a814eea1, type: 2}
+    position: {x: 15, y: 1, z: 11}
+    yaw: -90
+  - enemy: {fileID: 11400000, guid: 301680746aa724bfbbbd22c7a814eea1, type: 2}
+    position: {x: 10, y: 3.9, z: -10}
+    yaw: -90

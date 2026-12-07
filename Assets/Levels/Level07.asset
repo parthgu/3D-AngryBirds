@@ -1,0 +1,379 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a88018647c7b4a799c9e821977f9094, type: 3}
+  m_Name: Level07
+  m_EditorClassIdentifier: Assembly-CSharp::LevelDefinition
+  id: level-07
+  displayName: Raccoon Town
+  tagline: Bring the whole town down
+  abilityHints: 1
+  shots:
+  - {fileID: 11400000, guid: fc836c8d3a8e847989c04142181d5832, type: 2}
+  - {fileID: 11400000, guid: 7fdf28b75ea3e45c793bbfabd65c0a1b, type: 2}
+  - {fileID: 11400000, guid: 846540b8da87b413faa844cdd538405e, type: 2}
+  - {fileID: 11400000, guid: fc836c8d3a8e847989c04142181d5832, type: 2}
+  - {fileID: 11400000, guid: 7fdf28b75ea3e45c793bbfabd65c0a1b, type: 2}
+  - {fileID: 11400000, guid: 846540b8da87b413faa844cdd538405e, type: 2}
+  - {fileID: 11400000, guid: fc836c8d3a8e847989c04142181d5832, type: 2}
+  unusedShotBonus: 1000
+  twoStarScore: 7200
+  threeStarScore: 9300
+  blocks:
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 11, y: 1.25, z: -8}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 11, y: 3.75, z: -8}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 17, y: 1.25, z: -8}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 17, y: 3.75, z: -8}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 17, y: 1.25, z: -2}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 17, y: 3.75, z: -2}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 11, y: 1.25, z: -2}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 11, y: 3.75, z: -2}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 26dd405bc7ac54f57ae833a2ac1b82a3, type: 2}
+    position: {x: 11, y: 5.25, z: -5}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 26dd405bc7ac54f57ae833a2ac1b82a3, type: 2}
+    position: {x: 17, y: 5.25, z: -5}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 26dd405bc7ac54f57ae833a2ac1b82a3, type: 2}
+    position: {x: 14, y: 5.75, z: -2}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 26dd405bc7ac54f57ae833a2ac1b82a3, type: 2}
+    position: {x: 14, y: 5.75, z: -8}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 8, y: 1.25, z: 12}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 8, y: 3.75, z: 12}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 14, y: 1.25, z: 12}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 14, y: 3.75, z: 12}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 14, y: 1.25, z: 18}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 14, y: 3.75, z: 18}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 8, y: 1.25, z: 18}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 8, y: 3.75, z: 18}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 26dd405bc7ac54f57ae833a2ac1b82a3, type: 2}
+    position: {x: 8, y: 5.25, z: 15}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 26dd405bc7ac54f57ae833a2ac1b82a3, type: 2}
+    position: {x: 14, y: 5.25, z: 15}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 26dd405bc7ac54f57ae833a2ac1b82a3, type: 2}
+    position: {x: 11, y: 5.75, z: 18}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 26dd405bc7ac54f57ae833a2ac1b82a3, type: 2}
+    position: {x: 11, y: 5.75, z: 12}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 23, y: 1.25, z: 9}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 23, y: 3.75, z: 9}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 29, y: 1.25, z: 9}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 29, y: 3.75, z: 9}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 29, y: 1.25, z: 15}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 29, y: 3.75, z: 15}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 23, y: 1.25, z: 15}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 23, y: 3.75, z: 15}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 26dd405bc7ac54f57ae833a2ac1b82a3, type: 2}
+    position: {x: 23, y: 5.25, z: 12}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 26dd405bc7ac54f57ae833a2ac1b82a3, type: 2}
+    position: {x: 29, y: 5.25, z: 12}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 26dd405bc7ac54f57ae833a2ac1b82a3, type: 2}
+    position: {x: 26, y: 5.75, z: 15}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 26dd405bc7ac54f57ae833a2ac1b82a3, type: 2}
+    position: {x: 26, y: 5.75, z: 9}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 880a8aa70b64f44ed9274ba38c9b20e1, type: 2}
+    position: {x: 13, y: 1.25, z: 2}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 880a8aa70b64f44ed9274ba38c9b20e1, type: 2}
+    position: {x: 13, y: 3.75, z: 2}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 880a8aa70b64f44ed9274ba38c9b20e1, type: 2}
+    position: {x: 19, y: 1.25, z: 2}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 880a8aa70b64f44ed9274ba38c9b20e1, type: 2}
+    position: {x: 19, y: 3.75, z: 2}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 880a8aa70b64f44ed9274ba38c9b20e1, type: 2}
+    position: {x: 19, y: 1.25, z: 8}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 880a8aa70b64f44ed9274ba38c9b20e1, type: 2}
+    position: {x: 19, y: 3.75, z: 8}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 880a8aa70b64f44ed9274ba38c9b20e1, type: 2}
+    position: {x: 13, y: 1.25, z: 8}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 880a8aa70b64f44ed9274ba38c9b20e1, type: 2}
+    position: {x: 13, y: 3.75, z: 8}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 26dd405bc7ac54f57ae833a2ac1b82a3, type: 2}
+    position: {x: 13, y: 5.25, z: 5}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 26dd405bc7ac54f57ae833a2ac1b82a3, type: 2}
+    position: {x: 19, y: 5.25, z: 5}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 26dd405bc7ac54f57ae833a2ac1b82a3, type: 2}
+    position: {x: 16, y: 5.75, z: 8}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 26dd405bc7ac54f57ae833a2ac1b82a3, type: 2}
+    position: {x: 16, y: 5.75, z: 2}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 13, y: 7.25, z: 2}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 13, y: 9.75, z: 2}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 19, y: 7.25, z: 2}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 19, y: 9.75, z: 2}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 19, y: 7.25, z: 8}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 19, y: 9.75, z: 8}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 13, y: 7.25, z: 8}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 13, y: 9.75, z: 8}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 26dd405bc7ac54f57ae833a2ac1b82a3, type: 2}
+    position: {x: 13, y: 11.25, z: 5}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 26dd405bc7ac54f57ae833a2ac1b82a3, type: 2}
+    position: {x: 19, y: 11.25, z: 5}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 26dd405bc7ac54f57ae833a2ac1b82a3, type: 2}
+    position: {x: 16, y: 11.75, z: 8}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 26dd405bc7ac54f57ae833a2ac1b82a3, type: 2}
+    position: {x: 16, y: 11.75, z: 2}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 880a8aa70b64f44ed9274ba38c9b20e1, type: 2}
+    position: {x: 9, y: 1.25, z: -18}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 880a8aa70b64f44ed9274ba38c9b20e1, type: 2}
+    position: {x: 9, y: 3.75, z: -18}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 880a8aa70b64f44ed9274ba38c9b20e1, type: 2}
+    position: {x: 15, y: 1.25, z: -18}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 880a8aa70b64f44ed9274ba38c9b20e1, type: 2}
+    position: {x: 15, y: 3.75, z: -18}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 880a8aa70b64f44ed9274ba38c9b20e1, type: 2}
+    position: {x: 15, y: 1.25, z: -12}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 880a8aa70b64f44ed9274ba38c9b20e1, type: 2}
+    position: {x: 15, y: 3.75, z: -12}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 880a8aa70b64f44ed9274ba38c9b20e1, type: 2}
+    position: {x: 9, y: 1.25, z: -12}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 880a8aa70b64f44ed9274ba38c9b20e1, type: 2}
+    position: {x: 9, y: 3.75, z: -12}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 26dd405bc7ac54f57ae833a2ac1b82a3, type: 2}
+    position: {x: 9, y: 5.25, z: -15}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 26dd405bc7ac54f57ae833a2ac1b82a3, type: 2}
+    position: {x: 15, y: 5.25, z: -15}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 26dd405bc7ac54f57ae833a2ac1b82a3, type: 2}
+    position: {x: 12, y: 5.75, z: -12}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 26dd405bc7ac54f57ae833a2ac1b82a3, type: 2}
+    position: {x: 12, y: 5.75, z: -18}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 9, y: 7.25, z: -18}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 9, y: 9.75, z: -18}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 15, y: 7.25, z: -18}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 15, y: 9.75, z: -18}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 15, y: 7.25, z: -12}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 15, y: 9.75, z: -12}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 9, y: 7.25, z: -12}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 9, y: 9.75, z: -12}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 26dd405bc7ac54f57ae833a2ac1b82a3, type: 2}
+    position: {x: 9, y: 11.25, z: -15}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 26dd405bc7ac54f57ae833a2ac1b82a3, type: 2}
+    position: {x: 15, y: 11.25, z: -15}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 26dd405bc7ac54f57ae833a2ac1b82a3, type: 2}
+    position: {x: 12, y: 11.75, z: -12}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 26dd405bc7ac54f57ae833a2ac1b82a3, type: 2}
+    position: {x: 12, y: 11.75, z: -18}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 880a8aa70b64f44ed9274ba38c9b20e1, type: 2}
+    position: {x: 23, y: 1.25, z: -8}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 880a8aa70b64f44ed9274ba38c9b20e1, type: 2}
+    position: {x: 23, y: 3.75, z: -8}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 880a8aa70b64f44ed9274ba38c9b20e1, type: 2}
+    position: {x: 29, y: 1.25, z: -8}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 880a8aa70b64f44ed9274ba38c9b20e1, type: 2}
+    position: {x: 29, y: 3.75, z: -8}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 880a8aa70b64f44ed9274ba38c9b20e1, type: 2}
+    position: {x: 29, y: 1.25, z: -2}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 880a8aa70b64f44ed9274ba38c9b20e1, type: 2}
+    position: {x: 29, y: 3.75, z: -2}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 880a8aa70b64f44ed9274ba38c9b20e1, type: 2}
+    position: {x: 23, y: 1.25, z: -2}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 880a8aa70b64f44ed9274ba38c9b20e1, type: 2}
+    position: {x: 23, y: 3.75, z: -2}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 26dd405bc7ac54f57ae833a2ac1b82a3, type: 2}
+    position: {x: 23, y: 5.25, z: -5}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 26dd405bc7ac54f57ae833a2ac1b82a3, type: 2}
+    position: {x: 29, y: 5.25, z: -5}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 26dd405bc7ac54f57ae833a2ac1b82a3, type: 2}
+    position: {x: 26, y: 5.75, z: -2}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 26dd405bc7ac54f57ae833a2ac1b82a3, type: 2}
+    position: {x: 26, y: 5.75, z: -8}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 23, y: 7.25, z: -8}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 23, y: 9.75, z: -8}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 29, y: 7.25, z: -8}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 29, y: 9.75, z: -8}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 29, y: 7.25, z: -2}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 29, y: 9.75, z: -2}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 23, y: 7.25, z: -2}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 1f3a9f33f3d644fdeb0be045373d4066, type: 2}
+    position: {x: 23, y: 9.75, z: -2}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 26dd405bc7ac54f57ae833a2ac1b82a3, type: 2}
+    position: {x: 23, y: 11.25, z: -5}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 26dd405bc7ac54f57ae833a2ac1b82a3, type: 2}
+    position: {x: 29, y: 11.25, z: -5}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 26dd405bc7ac54f57ae833a2ac1b82a3, type: 2}
+    position: {x: 26, y: 11.75, z: -2}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 26dd405bc7ac54f57ae833a2ac1b82a3, type: 2}
+    position: {x: 26, y: 11.75, z: -8}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  enemies:
+  - enemy: {fileID: 11400000, guid: 301680746aa724bfbbbd22c7a814eea1, type: 2}
+    position: {x: 11, y: 6.5, z: -6.4}
+    yaw: -90
+  - enemy: {fileID: 11400000, guid: 301680746aa724bfbbbd22c7a814eea1, type: 2}
+    position: {x: 12.950001, y: 6.5, z: 4.5}
+    yaw: -90
+  - enemy: {fileID: 11400000, guid: 301680746aa724bfbbbd22c7a814eea1, type: 2}
+    position: {x: 9.1, y: 6.5, z: -14.9}
+    yaw: -90
+  - enemy: {fileID: 11400000, guid: 301680746aa724bfbbbd22c7a814eea1, type: 2}
+    position: {x: 8.05, y: 6.5, z: 15.15}
+    yaw: -90
+  - enemy: {fileID: 11400000, guid: 301680746aa724bfbbbd22c7a814eea1, type: 2}
+    position: {x: 12.950001, y: 12.5, z: 4.9}
+    yaw: -90
+  - enemy: {fileID: 11400000, guid: 301680746aa724bfbbbd22c7a814eea1, type: 2}
+    position: {x: 23.15, y: 12.5, z: -5.3}
+    yaw: -90
+  - enemy: {fileID: 11400000, guid: 301680746aa724bfbbbd22c7a814eea1, type: 2}
+    position: {x: 9.05, y: 12.5, z: -15.1}
+    yaw: -90
+  - enemy: {fileID: 11400000, guid: 301680746aa724bfbbbd22c7a814eea1, type: 2}
+    position: {x: 23.05, y: 6.5, z: 12.2}
+    yaw: -90

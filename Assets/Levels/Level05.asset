@@ -1,0 +1,96 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a88018647c7b4a799c9e821977f9094, type: 3}
+  m_Name: Level05
+  m_EditorClassIdentifier: Assembly-CSharp::LevelDefinition
+  id: level-05
+  displayName: Stone Garden
+  tagline: Stone will not break. Find what will
+  abilityHints: 1
+  shots:
+  - {fileID: 11400000, guid: fc836c8d3a8e847989c04142181d5832, type: 2}
+  - {fileID: 11400000, guid: 7fdf28b75ea3e45c793bbfabd65c0a1b, type: 2}
+  - {fileID: 11400000, guid: fc836c8d3a8e847989c04142181d5832, type: 2}
+  - {fileID: 11400000, guid: 7fdf28b75ea3e45c793bbfabd65c0a1b, type: 2}
+  - {fileID: 11400000, guid: fc836c8d3a8e847989c04142181d5832, type: 2}
+  - {fileID: 11400000, guid: fc836c8d3a8e847989c04142181d5832, type: 2}
+  unusedShotBonus: 1000
+  twoStarScore: 3100
+  threeStarScore: 4000
+  blocks:
+  - block: {fileID: 11400000, guid: cadc824550af543de8d9f89ba7e5ddf4, type: 2}
+    position: {x: 9, y: 1.25, z: -8}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: cadc824550af543de8d9f89ba7e5ddf4, type: 2}
+    position: {x: 14, y: 1.25, z: -8}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: eb3126aa5155845fcb24dcf401ba2e10, type: 2}
+    position: {x: 11.5, y: 2.75, z: -8}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: ba72538ead38249d9b2f378781498f9d, type: 2}
+    position: {x: 15, y: 1.25, z: -1.5}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: ba72538ead38249d9b2f378781498f9d, type: 2}
+    position: {x: 15.450001, y: 1.25, z: 4}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: ba72538ead38249d9b2f378781498f9d, type: 2}
+    position: {x: 18.55, y: 1.25, z: 4}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: ba72538ead38249d9b2f378781498f9d, type: 2}
+    position: {x: 17, y: 1.25, z: 2.3}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: ba72538ead38249d9b2f378781498f9d, type: 2}
+    position: {x: 17, y: 1.25, z: 5.7}
+    eulerAngles: {x: 0, y: 90, z: 0}
+  - block: {fileID: 11400000, guid: 307b40aa113d145d08a4b75df2376d0b, type: 2}
+    position: {x: 17, y: 2.7, z: 3.28}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 307b40aa113d145d08a4b75df2376d0b, type: 2}
+    position: {x: 17, y: 2.7, z: 4.7200003}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 3716a2d1990e04315b79ff502d179749, type: 2}
+    position: {x: 8, y: 0.75, z: 6}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 3716a2d1990e04315b79ff502d179749, type: 2}
+    position: {x: 8, y: 2.25, z: 6}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 3716a2d1990e04315b79ff502d179749, type: 2}
+    position: {x: 8, y: 3.75, z: 6}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 3716a2d1990e04315b79ff502d179749, type: 2}
+    position: {x: 23, y: 0.75, z: -2}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 3716a2d1990e04315b79ff502d179749, type: 2}
+    position: {x: 23, y: 2.25, z: -2}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 3716a2d1990e04315b79ff502d179749, type: 2}
+    position: {x: 23, y: 3.75, z: -2}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  - block: {fileID: 11400000, guid: 3716a2d1990e04315b79ff502d179749, type: 2}
+    position: {x: 23, y: 5.25, z: -2}
+    eulerAngles: {x: 0, y: 0, z: 0}
+  enemies:
+  - enemy: {fileID: 11400000, guid: 301680746aa724bfbbbd22c7a814eea1, type: 2}
+    position: {x: 11.5, y: 4, z: -8}
+    yaw: -90
+  - enemy: {fileID: 11400000, guid: 301680746aa724bfbbbd22c7a814eea1, type: 2}
+    position: {x: 17.6, y: 1, z: -1.5}
+    yaw: -90
+  - enemy: {fileID: 11400000, guid: 301680746aa724bfbbbd22c7a814eea1, type: 2}
+    position: {x: 17, y: 1, z: 4}
+    yaw: -90
+  - enemy: {fileID: 11400000, guid: 301680746aa724bfbbbd22c7a814eea1, type: 2}
+    position: {x: 8, y: 5.5, z: 6}
+    yaw: -90
+  - enemy: {fileID: 11400000, guid: 301680746aa724bfbbbd22c7a814eea1, type: 2}
+    position: {x: 23, y: 7, z: -2}
+    yaw: -90

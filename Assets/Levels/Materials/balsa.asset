@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0b441edc8856405e86469c798ed8ba0, type: 3}
+  m_Name: balsa
+  m_EditorClassIdentifier: Assembly-CSharp::BlockMaterialDefinition
+  id: balsa
+  displayName: Balsa
+  material: {fileID: 2100000, guid: 37ae6890662e345cd9e57e034bbfc7ba, type: 2}
+  debrisColor: {r: 0.9843137, g: 0.9372549, b: 0.8117647, a: 1}
+  surface: 5
+  impactSounds:
+  - {fileID: 8300000, guid: 4222656d8dc8649ad991e03e052e5321, type: 3}
+  - {fileID: 8300000, guid: a3b9363634e1240ad92f6af02eb1a494, type: 3}
+  breakSound: {fileID: 8300000, guid: 60c62e3cacd544d778cf279e8949d5f2, type: 3}
+  density: 0.35
+  physicsMaterial: {fileID: 13400000, guid: 180d4d7103e6249ef97842a448f0ffec, type: 2}
+  unbreakable: 0
+  strength: 6
+  damageThreshold: 2.5
+  punchThrough: 0.78
+  breakScore: 100
+  toppleScore: 30

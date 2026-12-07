@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0b441edc8856405e86469c798ed8ba0, type: 3}
+  m_Name: wood
+  m_EditorClassIdentifier: Assembly-CSharp::BlockMaterialDefinition
+  id: wood
+  displayName: Wood
+  material: {fileID: 2100000, guid: b2e5048c908204009a602e0d15c2b423, type: 2}
+  debrisColor: {r: 0.93333334, g: 0.5411765, b: 0.40784314, a: 1}
+  surface: 0
+  impactSounds:
+  - {fileID: 8300000, guid: b55dbf0c6c09a4a86b2228776abd52ca, type: 3}
+  - {fileID: 8300000, guid: 7f932fc966b774ec985dc7467d066d5e, type: 3}
+  - {fileID: 8300000, guid: 0484b1b371bfa4e6091a90fc519ca8ee, type: 3}
+  breakSound: {fileID: 8300000, guid: 4e8db35da2ec040cca06d780d2ee00b7, type: 3}
+  density: 0.64
+  physicsMaterial: {fileID: 13400000, guid: 6c508b0b61a9a4f64b603f0dbd4fc2a9, type: 2}
+  unbreakable: 0
+  strength: 45
+  damageThreshold: 5
+  punchThrough: 0.45
+  breakScore: 200
+  toppleScore: 50
