@@ -1,0 +1,38 @@
+# Normalize line endings for text files
+* text=auto
+
+# Source
+*.cs text diff=csharp
+*.shader text
+*.cginc text
+*.hlsl text
+*.json text
+*.md text
+
+# Unity YAML: keep as LF text so diffs stay readable
+*.meta text eol=lf
+*.unity text eol=lf
+*.prefab text eol=lf
+*.mat text eol=lf
+*.asset text eol=lf
+*.anim text eol=lf
+*.controller text eol=lf
+*.physicMaterial text eol=lf
+*.physicsMaterial2D text eol=lf
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.psd binary
+*.tga binary
+*.tif binary
+*.exr binary
+*.ttf binary
+*.TTF binary
+*.otf binary
+*.pdf binary
+*.fbx binary
+*.wav binary
+*.mp3 binary
+*.ogg binary
