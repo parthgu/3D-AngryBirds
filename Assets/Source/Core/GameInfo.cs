@@ -8,7 +8,7 @@ public static class GameInfo
     public const string Title = "KNOCKDOWN";
 
     /// <summary>Line under the title on the menu.</summary>
-    public const string Tagline = "Wind up. Let fly. Topple the tin bots.";
+    public const string Tagline = "Wind up. Let fly. Send the raccoons packing.";
 
     /// <summary>Prefix for PlayerPrefs keys, so a rename does not have to carry old saves.</summary>
     public const string SaveKeyPrefix = "slingshot";

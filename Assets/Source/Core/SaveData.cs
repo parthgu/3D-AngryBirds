@@ -31,6 +31,22 @@ public static class SaveData
         set { PlayerPrefs.SetInt(Key("tutorial"), value ? 1 : 0); }
     }
 
+    /// <summary>Index of the level last played, so the menu comes back to it.</summary>
+    public static int LastLevel
+    {
+        get { return PlayerPrefs.GetInt(Key("level"), 0); }
+        set { PlayerPrefs.SetInt(Key("level"), Mathf.Max(0, value)); }
+    }
+
+    /// <summary>Whether the player has already been shown how something works, by its id.</summary>
+    public static bool Taught(string id) { return PlayerPrefs.GetInt(Key("taught." + id), 0) != 0; }
+
+    public static void MarkTaught(string id)
+    {
+        PlayerPrefs.SetInt(Key("taught." + id), 1);
+        Flush();
+    }
+
     public static int BestScore(string levelId) { return PlayerPrefs.GetInt(Key("best." + levelId), 0); }
 
     public static int BestStars(string levelId) { return PlayerPrefs.GetInt(Key("stars." + levelId), 0); }

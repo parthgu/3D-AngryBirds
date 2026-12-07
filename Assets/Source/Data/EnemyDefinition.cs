@@ -12,4 +12,7 @@ public class EnemyDefinition : ScriptableObject
     public float knockoutSpeed = 5f;
     [Tooltip("The projectile only needs this speed (m/s) to knock it out.")]
     public float projectileKnockoutSpeed = 2f;
+    [Tooltip("Shown beside the HUD counter.")]
+    public Sprite icon;
+    public AudioClip knockoutSound;
 }

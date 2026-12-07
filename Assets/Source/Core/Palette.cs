@@ -22,11 +22,16 @@ public static class Palette
     // Characters
     public static readonly Color Hero = Hex("FFC83D");
     public static readonly Color HeroTrail = Hex("FF7A4D");
-    public static readonly Color Enemy = Hex("6C5CE7");
-    public static readonly Color EnemyDark = Hex("3B2F8F");
-    public static readonly Color EnemyGlow = Hex("5FF0E6");
+    public static readonly Color Target = Hex("9C93D6");
+    public static readonly Color TargetDark = Hex("2E2A5E");
+    public static readonly Color TargetLight = Hex("FFF4DC");
     public static readonly Color Launcher = Hex("2D3561");
     public static readonly Color Brass = Hex("F2A93B");
+
+    // Block materials
+    public static readonly Color Balsa = Hex("FBEFCF");
+    public static readonly Color Wood = Hex("EE8A68");
+    public static readonly Color Stone = Hex("5878B4");
 
     // UI
     public static readonly Color Ink = Hex("1B2040");

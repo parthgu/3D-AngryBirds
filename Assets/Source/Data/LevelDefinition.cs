@@ -28,6 +28,11 @@ public class LevelDefinition : ScriptableObject
     [Tooltip("Stable id used for the saved best score.")]
     public string id = "level-01";
     public string displayName = "Level 1";
+    [Tooltip("One line shown under the name when the level starts.")]
+    public string tagline = "";
+
+    [Tooltip("Off for the very first level, where the player is still learning to aim.")]
+    public bool abilityHints = true;
 
     [Header("What the player gets")]
     [Tooltip("One entry per shot, in firing order.")]
