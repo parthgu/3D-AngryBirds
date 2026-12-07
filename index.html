@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1B2040">
+  <title>Knockdown</title>
+  <style>
+    /* The game fills the whole window, on a desktop and on a phone. */
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #1B2040; overscroll-behavior: none; }
+    body { font-family: "Arial Narrow", "Helvetica Neue", Arial, sans-serif; color: #FFF4DC; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+    /* touch-action: none keeps the browser from scrolling or zooming while the player drags to aim. */
+    #unity-canvas { position: fixed; left: 0; top: 0; width: 100%; height: 100%; display: block; background: #1B2040; touch-action: none; outline: none; }
+    #loading { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; background: #1B2040; transition: opacity 0.4s ease; }
+    #loading.done { opacity: 0; pointer-events: none; }
+    #loading h1 { margin: 0; font-size: clamp(36px, 9vw, 84px); letter-spacing: 0.06em; text-transform: uppercase; color: #FFC83D; font-weight: 800; }
+    #bar { width: min(60vw, 420px); height: 14px; border-radius: 7px; background: #252B55; overflow: hidden; }
+    #bar-fill { width: 0%; height: 100%; border-radius: 7px; background: #FFC83D; transition: width 0.15s linear; }
+    #status { font-size: 14px; letter-spacing: 0.22em; text-transform: uppercase; color: #A9ADD6; }
+    #message { position: fixed; left: 0; right: 0; top: 0; padding: 12px 16px; text-align: center; font-size: 14px; background: #EE6A5F; color: #1B2040; display: none; }
+  </style>
+</head>
+<body>
+  <canvas id="unity-canvas" tabindex="-1"></canvas>
+  <div id="loading">
+    <h1>Knockdown</h1>
+    <div id="bar"><div id="bar-fill"></div></div>
+    <div id="status">Loading</div>
+  </div>
+  <div id="message"></div>
+  <script>
+    var canvas = document.querySelector("#unity-canvas");
+    var loading = document.querySelector("#loading");
+    var barFill = document.querySelector("#bar-fill");
+    var message = document.querySelector("#message");
+
+    function showBanner(text, type) {
+      if (type !== "error") { console.warn(text); return; }
+      message.textContent = text;
+      message.style.display = "block";
+    }
+
+    // Nothing in the game wants the browser's own gestures on the canvas.
+    canvas.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+    document.addEventListener("gesturestart", function (e) { e.preventDefault(); });
+
+    var buildUrl = "Build";
+    var config = {
+      arguments: [],
+      dataUrl: buildUrl + "/web.data.unityweb",
+      frameworkUrl: buildUrl + "/web.framework.js.unityweb",
+      codeUrl: buildUrl + "/web.wasm.unityweb",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "DefaultCompany",
+      productName: "Knockdown",
+      productVersion: "0.1",
+      showBanner: showBanner,
+    };
+
+    // Phones report a pixel ratio of 3 or more; rendering at that size costs far more than it shows.
+    config.devicePixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+
+    var script = document.createElement("script");
+    script.src = buildUrl + "/web.loader.js";
+    script.onload = function () {
+      createUnityInstance(canvas, config, function (progress) {
+        barFill.style.width = Math.round(progress * 100) + "%";
+      }).then(function (instance) {
+        window.unityInstance = instance;
+        loading.classList.add("done");
+        canvas.focus();
+      }).catch(function (error) {
+        showBanner(String(error), "error");
+      });
+    };
+    document.body.appendChild(script);
+  </script>
+</body>
+</html>
