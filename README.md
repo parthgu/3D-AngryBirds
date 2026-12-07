@@ -1,16 +1,18 @@
-# 3D-AngryBirds
+# Knockdown (working title)
 
-A 3D slingshot physics game built in Unity: aim the launcher, fling the bird, and knock out every enemy hiding in the houses.
+A 3D slingshot physics game built in Unity. Wind up the striker arm, let a comet fly, and topple the tin bots off their block towers before you run out of shots.
 
-It started as a team final project (Team 9) for a university course in December 2023. The launcher arm is driven by a hand-written scene-node hierarchy with its own transform matrices and shader, rather than Unity's built-in transform parenting.
+It started as a team final project (Team 9) for a university course in December 2023 and is being rebuilt into a small finished game. The striker arm is driven by a hand-written scene-node hierarchy with its own transform matrices and shader, rather than Unity's built-in transform parenting.
+
+"Knockdown" is a placeholder name. It lives in one constant, `GameInfo.Title` in `Assets/Source/Core/GameInfo.cs`; the menu, the browser tab and the loading screen all read it from there.
 
 ## Playing
 
-- **Power**, **Y rotation** and **Z rotation** sliders aim the shot; the dashed line previews the flight path.
-- **Launch** fires the bird.
-- **Reload** puts the bird back on the launcher; **Reset** restarts the level.
-- Hold **Left Alt** and drag with the left mouse button to orbit the camera, the right button to pan, or scroll to zoom.
-- The counter shows the enemies left. Clear them all to win.
+- **Drag back anywhere on the screen** with the mouse or a finger. Pulling down winds the arm up for more power; pulling sideways turns the aim the other way, like a slingshot. The dotted arc shows where the shot will land.
+- **Let go** to launch. A very short pull cancels the shot.
+- Knock out every tin bot before your shots run out. A bot goes down when the comet hits it or when it falls or is hit hard enough.
+- Bots knocked out by the same shot are worth more, toppled blocks add a little, and every shot left at the end is a bonus. The score earns one to three stars; the best is saved.
+- **Pause** with the button in the corner, or `Esc` / `P`. Music and sound volume and screen shake are under Settings. `Enter` starts from the menu and `R` retries from an end screen.
 
 ## Opening the project
 
@@ -18,11 +20,11 @@ It started as a team final project (Team 9) for a university course in December 
 2. Open the repository folder in Unity and load `Assets/FinalProject.unity`.
 3. Press Play.
 
-`Assets/Testing Scene.unity` uses the "Stylized Grass Texture" pack by LowlyPoly from the Unity Asset Store, which is not included in this repository. Import it from the Asset Store if you want that scene's ground texture; the game itself does not need it.
+The other scenes (`ClassExample`, `CamNodeSolution`, `Testing Scene`, `Scenes/SampleScene`) are leftovers from the course and are not part of the game. `Testing Scene` uses the "Stylized Grass Texture" pack by LowlyPoly from the Unity Asset Store, which is not included in this repository.
 
 ## Building the web version
 
-With the [Unity CLI](https://unity.com) installed:
+With the [Unity CLI](https://unity.com) installed and the Editor closed:
 
 ```bash
 unity build . --profile WebGL --output Build/web   # build
@@ -30,16 +32,30 @@ unity build run .                                  # play it locally in a browse
 tools/deploy-web.sh                                # build and publish to GitHub Pages
 ```
 
+The build is gzip-compressed with Unity's decompression fallback, so it works from any static host, including `python3 -m http.server` in `Build/web`. The page it runs in is `Assets/WebGLTemplates/Game/index.html`; the player settings are applied by **Tools > Game > Apply Web Build Settings**.
+
 ## Project layout
 
 | Path | What it holds |
 |---|---|
-| `Assets/FinalProject.unity` | The game scene |
-| `Assets/Source/Model` | Gameplay: launcher arm, bird, enemies, scene nodes |
-| `Assets/Source/UI Support` | Camera control, buttons, enemy counter |
-| `Assets/Source/Prefab Support` | Reusable slider and transform UI widgets |
-| `Assets/Resources` | Prefabs: enemy, houses, slingshot |
-| `Assets/Materials`, `Assets/Textures` | Materials, custom shaders, textures |
+| `Assets/FinalProject.unity` | The game scene: launcher, environment, cameras, effects, audio and UI |
+| `Assets/Levels` | Levels as data: `LevelDefinition` assets and the block, enemy and projectile definitions they place |
+| `Assets/Source/Core` | Title, palette, easing and saved settings |
+| `Assets/Source/Data` | The definition types levels are made of |
+| `Assets/Source/Game` | Game flow, launcher, projectile, enemies, blocks, cameras, audio and effects |
+| `Assets/Source/Model` | The scene-node hierarchy that draws the launcher arm (`SceneNode`, `NodePrimitive`, `TheWorld`) |
+| `Assets/Source/UI` | Menu, HUD, aim input and end screens |
+| `Assets/Art` | Shaders, generated meshes and materials |
+| `Assets/Materials/NodeShader.shader` | The shader that draws scene-node primitives with their composed matrix |
+| `Assets/Audio` | Sound effects and music, generated by `Assets/Editor/AudioSynth.cs` |
+| `Assets/Prefabs` | The comet and the tin bot |
+| `Assets/UI` | UI sprites and fonts |
+
+## Credits and licences
+
+Everything in the game was made for it: characters and scenery are built from primitives and generated meshes, UI sprites are generated shapes, and all audio is synthesised by `Assets/Editor/AudioSynth.cs`.
+
+The two typefaces are **Anton** and **Oswald**, both under the SIL Open Font License 1.1; the licence texts are next to the fonts in `Assets/UI/Fonts`.
 
 ## History
 
