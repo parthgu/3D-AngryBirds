@@ -15,7 +15,7 @@ It started as a team final project (Team 9) for a university course in December 
   - the **woodpecker** drills, flying dead straight and boring through wood;
   - the **kingfisher** dives, stopping and plunging straight down.
 - Blocks come in three materials. **Balsa** is light and snaps at a touch, **wood** takes a couple of good hits, and **stone** never breaks and has to be pushed over or gone around.
-- Knock out every raccoon before your shots run out. A raccoon goes down when a bird hits it, or when it falls or is hit hard enough by anything else.
+- Knock out every raccoon before your shots run out. A raccoon goes down when a bird hits it, when it falls or is hit hard enough by anything else, or when it is knocked well clear of where it stood.
 - Raccoons knocked out by the same shot are worth more, broken and toppled blocks add to the score, and every shot left at the end is a bonus. The score earns one to three stars per level.
 - There are eight levels. Clearing one opens the next; stars and progress are saved.
 - **Pause** with the button in the corner, or `Esc` / `P`. Music and sound volume and screen shake are under Settings. `Enter` opens the level list from the menu and `R` retries from an end screen.
@@ -61,6 +61,8 @@ The build is gzip-compressed with Unity's decompression fallback, so it works fr
 ## Levels and how they are checked
 
 The levels are written as code in `Assets/Editor/Authoring/LevelAuthoring.cs` and turned into assets by **Tools > Game > Rebuild Levels**. `LevelProver` (**Tools > Game > Prove All Levels**, in Play mode) then plays each one through the same calls the player's drag and tap make, searching for a sequence of shots that clears it and replaying that sequence several times. The shots it found, the score they reached and the star thresholds set from that score are in `Assets/Editor/Authoring/LevelSolutions.json`.
+
+Each of those play-throughs runs in a fresh physics world, and everything in the game that changes the physics world does so on the physics step, so a recorded sequence of shots replays to exactly the same score in the Editor. A different machine or browser can still land a shot a little differently, which is why the three-star threshold sits at 90% of the proven score and two stars at 70%.
 
 ## Credits and licences
 
