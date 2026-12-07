@@ -60,3 +60,10 @@ Thumbs.db
 
 # Local Claude Code settings
 .claude/settings.local.json
+
+# Asset Store pack "Stylized Grass Texture" by LowlyPoly: not redistributable, so it
+# stays out of the repo. Only "Testing Scene" uses it; import it from the Asset Store.
+/Assets/Materials/LowlyPoly/
+/Assets/Materials/LowlyPoly.meta
+/Assets/Textures/Vol_42_1_Base_Color.png
+/Assets/Textures/Vol_42_1_Base_Color.png.meta
