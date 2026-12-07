@@ -30,7 +30,8 @@ public class CameraDirector : MonoBehaviour
 
     [Header("Title")]
     [SerializeField] float titleOrbitSpeed = 5f;
-    [SerializeField] Vector3 titleOffset = new Vector3(-34f, 15f, -30f);
+    [SerializeField] Vector3 titleOffset = new Vector3(-36f, 13f, -32f);
+    [SerializeField] float titleLookHeight = 9f;
 
     [Header("Aim")]
     [Tooltip("Camera position relative to the launcher: x back along the range, y up, z to the left.")]
@@ -45,8 +46,8 @@ public class CameraDirector : MonoBehaviour
     [SerializeField] float followLookAhead = 5f;
 
     [Header("Result")]
-    [SerializeField] float resultDistance = 26f;
-    [SerializeField] float resultHeight = 0.48f;
+    [SerializeField] float resultDistance = 30f;
+    [SerializeField] float resultHeight = 0.44f;
     [SerializeField] float resultDriftSpeed = 3f;
     [SerializeField] float endOrbitSpeed = 7f;
 
@@ -123,6 +124,7 @@ public class CameraDirector : MonoBehaviour
         // Start the chase camera where the aim camera is, so the blend has nowhere to jump.
         followCamera.transform.SetPositionAndRotation(aimCamera.transform.position, aimCamera.transform.rotation);
         Go(followCamera, 0.45f);
+        if (SaveData.ScreenShake) impulse.GenerateImpulseWithForce(0.35f * shakeScale);
     }
 
     void OnImpact(ImpactInfo info)
@@ -169,10 +171,10 @@ public class CameraDirector : MonoBehaviour
             Vector3 flat = Quaternion.Euler(0f, -angle, 0f) * Vector3.right;
             float distance = Mathf.Max(resultDistance, ExitDistance(bounds, focus, flat) + 8f);
             Vector3 position = focus + flat * distance + Vector3.up * (distance * resultHeight);
-            Vector3 toFocus = focus - position;
-            float length = toFocus.magnitude;
-            int blockers = Physics.SphereCastNonAlloc(position, 0.7f, toFocus / length, sHits, Mathf.Max(0f, length - 6f), ~0, QueryTriggerInteraction.Ignore);
-            float score = blockers * 12f + Mathf.Abs(sResultAngles[i]) * 0.04f + distance * 0.15f;
+            // Count what stands between the lens and the target: along the line of sight, and
+            // along lines to its foot and above it, so a cluttered foreground loses too.
+            int blockers = Blockers(position, focus) + Blockers(position, new Vector3(focus.x, 1.5f, focus.z)) + Blockers(position, focus + Vector3.up * 5f);
+            float score = blockers * 6f + Mathf.Abs(sResultAngles[i]) * 0.04f + distance * 0.15f;
             if (score < bestScore)
             {
                 bestScore = score;
@@ -183,6 +185,13 @@ public class CameraDirector : MonoBehaviour
         mResultFocus = focus;
         mResultAngle = bestAngle;
         mResultDistance = bestDistance;
+    }
+
+    static int Blockers(Vector3 from, Vector3 to)
+    {
+        Vector3 line = to - from;
+        float length = line.magnitude;
+        return Physics.SphereCastNonAlloc(from, 0.7f, line / length, sHits, Mathf.Max(0f, length - 7f), ~0, QueryTriggerInteraction.Ignore);
     }
 
     // How far from a point inside the level you must go, in a flat direction, to leave it.
@@ -248,8 +257,12 @@ public class CameraDirector : MonoBehaviour
         mTitleAngle += titleOrbitSpeed * dt;
         Vector3 centre = Vector3.Lerp(launcher.BasePosition, builder.ContentBounds.center, 0.62f);
         centre.y = 4.5f;
-        Vector3 position = centre + Quaternion.Euler(0f, mTitleAngle, 0f) * titleOffset;
-        titleCamera.transform.SetPositionAndRotation(position, Quaternion.LookRotation(centre - position, Vector3.up));
+        // A narrow screen sees less to the sides, so the orbit stands further out.
+        float reach = Mathf.Lerp(1.45f, 1f, Mathf.InverseLerp(0.6f, 1.6f, mainCamera.aspect));
+        Vector3 position = centre + Quaternion.Euler(0f, mTitleAngle, 0f) * (titleOffset * reach);
+        // Look above the action so it sits in the lower half and the title has open sky behind it.
+        Vector3 lookAt = centre + Vector3.up * titleLookHeight;
+        titleCamera.transform.SetPositionAndRotation(position, Quaternion.LookRotation(lookAt - position, Vector3.up));
     }
 
     void UpdateAim(float dt)

@@ -10,9 +10,9 @@ public class Projectile : MonoBehaviour
 {
     const float kMinImpactSpeed = 1.2f;
     const float kMaxImpactSpeed = 26f;
-    const float kRestSpeed = 0.6f;
-    const float kRestSeconds = 0.7f;
-    const float kMaxSecondsAfterHit = 4.5f;
+    const float kRestSpeed = 1f;
+    const float kRestSeconds = 0.4f;
+    const float kMaxSecondsAfterHit = 3.5f;
     const float kMaxFlightSeconds = 9f;
     const float kOutOfWorldY = -8f;
 
@@ -27,6 +27,8 @@ public class Projectile : MonoBehaviour
     /// <summary>True once the shot can do no more: it has come to rest, left the world, or timed out.</summary>
     public bool IsSpent { get; private set; }
     public float Speed { get { return Body.linearVelocity.magnitude; } }
+    /// <summary>Seconds since the first thing it hit; zero while still in the air.</summary>
+    public float TimeSinceHit { get { return mTimeSinceHit; } }
 
     float mFlightTime;
     float mTimeSinceHit;

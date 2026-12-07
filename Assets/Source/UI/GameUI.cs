@@ -25,6 +25,7 @@ public class GameUI : MonoBehaviour
     [SerializeField] TextMeshProUGUI titleText;
     [SerializeField] TextMeshProUGUI taglineText;
     [SerializeField] TextMeshProUGUI titleBestText;
+    [SerializeField] GameObject titleBestPanel;
     [SerializeField] Image[] titleStars;
     [SerializeField] Button playButton;
     [SerializeField] RectTransform playButtonRect;
@@ -39,6 +40,8 @@ public class GameUI : MonoBehaviour
     [SerializeField] RectTransform enemiesPop;
     [SerializeField] RectTransform shotsRow;
     [SerializeField] Image shotPipTemplate;
+    [SerializeField] float shotsPanelPadding = 164f;
+    [SerializeField] float shotPipSpacing = 38f;
     [SerializeField] Button pauseButton;
 
     [Header("Hint")]
@@ -223,6 +226,10 @@ public class GameUI : MonoBehaviour
             pip.gameObject.SetActive(true);
             mPips.Add(pip);
         }
+        // The panel grows with the number of shots the level gives.
+        var panel = (RectTransform)shotsRow.parent;
+        panel.sizeDelta = new Vector2(shotsPanelPadding + flow.ShotsTotal * shotPipSpacing, panel.sizeDelta.y);
+
         for (int i = 0; i < mPips.Count; i++)
         {
             bool available = i < flow.ShotsLeft;
@@ -237,10 +244,11 @@ public class GameUI : MonoBehaviour
         int stars = SaveData.BestStars(flow.Level.id);
         bestText.text = best > 0 ? "BEST " + best.ToString("N0") : "";
         titleBestText.text = best > 0 ? "BEST  " + best.ToString("N0") : "";
+        titleBestPanel.SetActive(best > 0);
         for (int i = 0; i < titleStars.Length; i++)
         {
             titleStars[i].gameObject.SetActive(best > 0);
-            titleStars[i].color = i < stars ? Palette.Accent : Palette.WithAlpha(Palette.Ink, 0.45f);
+            titleStars[i].color = i < stars ? Palette.Accent : Palette.WithAlpha(Palette.TextDim, 0.35f);
         }
     }
 

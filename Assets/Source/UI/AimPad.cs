@@ -47,6 +47,8 @@ public class AimPad : MonoBehaviour, IPointerDownHandler, IDragHandler, IPointer
     {
         if (eventData.pointerId != mPointerId) return;
         mPointerId = kNoPointer;
+        // Take the release position too: a fast flick can arrive with no drag event in between.
+        Apply(eventData.position);
         launcher.Release();
         if (guide != null) guide.Hide();
     }

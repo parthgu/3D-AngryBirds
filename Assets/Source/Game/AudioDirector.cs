@@ -107,8 +107,15 @@ public class AudioDirector : MonoBehaviour
         if (Instance == this) Instance = null;
     }
 
+    // A hidden browser tab stops the game loop but not looping audio, so silence it ourselves.
+    void OnApplicationFocus(bool focused)
+    {
+        if (!Application.isEditor) AudioListener.pause = !focused;
+    }
+
     void Start()
     {
+        AudioListener.pause = false;
         if (music != null) mMusic.Play();
         if (ambience != null) mAmbience.Play();
         if (wind != null) mWind.Play();

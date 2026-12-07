@@ -50,7 +50,9 @@ public class GameFlow : MonoBehaviour
     [SerializeField] int chainBonus = 250;
 
     [Header("Pacing")]
-    [SerializeField] float settleMinSeconds = 1.2f;
+    [Tooltip("A shot that has landed is over after this long if nothing in the level is moving.")]
+    [SerializeField] float missSeconds = 1f;
+    [SerializeField] float settleMinSeconds = 0.9f;
     [SerializeField] float settleMaxSeconds = 5f;
     [SerializeField] float endBeatSeconds = 1.1f;
     [SerializeField] float leaveFadeSeconds = 0.35f;
@@ -224,8 +226,13 @@ public class GameFlow : MonoBehaviour
 
     IEnumerator ShotRoutine(Projectile projectile)
     {
+        // The shot is over when the projectile is spent, or sooner if it has landed and
+        // nothing it could still affect is moving (a miss rolling away across the grass).
         while (projectile != null && !projectile.IsSpent && EnemiesLeft > 0)
+        {
+            if (projectile.TimeSinceHit > missSeconds && builder.IsSettled) break;
             yield return null;
+        }
 
         SetPhase(GamePhase.Settling);
         float waited = 0f;
