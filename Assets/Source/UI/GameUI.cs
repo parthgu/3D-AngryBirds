@@ -471,7 +471,7 @@ public class GameUI : MonoBehaviour
         }
         if (available) abilityRing.localScale = Vector3.one * (1f + 0.16f * Mathf.Sin(Time.unscaledTime * 11f));
 
-        bool teach = available && flow.Level.abilityHints && projectile.FlightTime >= teachDelay && !SaveData.Taught(projectile.Definition.id);
+        bool teach = available && flow.Level.abilityHints && !SaveData.Taught(projectile.Definition.id) && (mTeaching || TeachingMoment(projectile));
         if (teach && !mTeaching)
         {
             mTeaching = true;
@@ -490,6 +490,32 @@ public class GameUI : MonoBehaviour
         teachRing.localScale = Vector3.one * Mathf.Lerp(0.6f, 1.8f, Ease.OutCubic(t));
         teachRing.GetComponent<CanvasGroup>().alpha = 1f - t;
         if (!available || mTeachTime > 6f) EndTeaching();
+    }
+
+    // The first-time prompt comes when the ability would do its job, not a fixed time after launch.
+    bool TeachingMoment(Projectile projectile)
+    {
+        if (projectile.FlightTime < teachDelay) return false;
+        Vector3 velocity = projectile.Body.linearVelocity;
+        switch (projectile.Definition.ability)
+        {
+            case AbilityKind.Drill:
+                // On the way down, pointing into the structures.
+                return velocity.y < -3f;
+            case AbilityKind.Dive:
+                // Just as it comes over a target; failing that, well past the top of the arc.
+                Vector3 ahead = projectile.transform.position + new Vector3(velocity.x, 0f, velocity.z) * 0.1f;
+                foreach (Enemy enemy in FindObjectsByType<Enemy>())
+                {
+                    if (enemy.Defeated) continue;
+                    Vector3 to = enemy.transform.position - ahead;
+                    if (to.y < -2f && to.x * to.x + to.z * to.z < 1.5f * 1.5f) return true;
+                }
+                return velocity.y < -9f;
+            default:
+                // The flap: at the top of the arc.
+                return velocity.y < 1f;
+        }
     }
 
     void OnAbilityUsed(Projectile projectile)
