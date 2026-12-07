@@ -1,6 +1,6 @@
 # Knockdown
 
-Unity 3D slingshot physics game called "Knockdown" (the repository was named 3D-AngryBirds until December 2026, and local folders may still carry that name): birds are thrown at raccoons on breakable block forts, across eight levels. Unity **6000.6.12f1**, Universal Render Pipeline 17.6, Cinemachine 6.6, uGUI + TextMesh Pro. Input is the legacy Input Manager, but gameplay only reads pointer events from the uGUI EventSystem, so mouse and touch share one path. The web build is the product.
+Unity 3D slingshot physics game called "Knockdown" (the repository and project folder were named 3D-AngryBirds until December 2026): birds are thrown at raccoons on breakable block forts, across eight levels. Unity **6000.6.12f1**, Universal Render Pipeline 17.6, Cinemachine 6.6, uGUI + TextMesh Pro. Input is the legacy Input Manager, but gameplay only reads pointer events from the uGUI EventSystem, so mouse and touch share one path. The web build is the product.
 
 ## Layout
 
