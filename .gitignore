@@ -67,3 +67,11 @@ Thumbs.db
 /Assets/Materials/LowlyPoly.meta
 /Assets/Textures/Vol_42_1_Base_Color.png
 /Assets/Textures/Vol_42_1_Base_Color.png.meta
+
+# Scratch output of the in-Editor WebGL build (Burst)
+/Data/
+
+# Agent scratch scripts and Editor captures
+/AgentScripts/
+/Assets/Captures/
+/Assets/Captures.meta

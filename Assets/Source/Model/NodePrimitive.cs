@@ -52,11 +52,16 @@ public class NodePrimitive: MonoBehaviour {
         Matrix4x4 m = nodeMatrix * p * trs * invP;
         mMatrix = m;
 
-        if (mRenderer == null)
-        {
-            mRenderer = GetComponent<Renderer>();
-            mBlock = new MaterialPropertyBlock();
-        }
+        // Checked separately: after a script reload in Play mode Unity restores the
+        // renderer reference but not the property block.
+        if (mRenderer == null) mRenderer = GetComponent<Renderer>();
+        if (mBlock == null) mBlock = new MaterialPropertyBlock();
+        // The mesh is drawn where the matrix puts it, not where this Transform is, so
+        // tell the renderer where that is or culling and shadows use the wrong place.
+        Vector3 centre = m.MultiplyPoint3x4(Vector3.zero);
+        float reach = Mathf.Max(m.GetColumn(0).magnitude, m.GetColumn(1).magnitude, m.GetColumn(2).magnitude);
+        mRenderer.bounds = new Bounds(centre, Vector3.one * (reach * 2.5f));
+
         mBlock.SetMatrix(kMatrixId, m);
         mBlock.SetColor(kColorId, MyColor);
         mRenderer.SetPropertyBlock(mBlock);
