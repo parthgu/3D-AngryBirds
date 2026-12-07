@@ -5,9 +5,10 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Every screen around the level: menu, HUD, first-shot hint, pause, settings and the
-/// win and lose screens. It only listens to GameFlow and calls its public methods,
-/// so the screens can be driven (and tested) without touching gameplay code.
+/// Every screen around the level: menu, level list, HUD, the first-shot and
+/// first-ability hints, pause, settings and the win and lose screens. It only listens
+/// to GameFlow and calls its public methods, so the screens can be driven (and
+/// tested) without touching gameplay code.
 /// </summary>
 public class GameUI : MonoBehaviour
 {
@@ -24,31 +25,57 @@ public class GameUI : MonoBehaviour
     [SerializeField] RectTransform titleLogo;
     [SerializeField] TextMeshProUGUI titleText;
     [SerializeField] TextMeshProUGUI taglineText;
-    [SerializeField] TextMeshProUGUI titleBestText;
-    [SerializeField] GameObject titleBestPanel;
-    [SerializeField] Image[] titleStars;
+    [SerializeField] TextMeshProUGUI titleStarsText;
+    [SerializeField] GameObject titleStarsPanel;
     [SerializeField] Button playButton;
     [SerializeField] RectTransform playButtonRect;
     [SerializeField] Button titleSettingsButton;
+
+    [Header("Level list")]
+    [SerializeField] CanvasGroup levelsScreen;
+    [SerializeField] RectTransform levelsGrid;
+    [SerializeField] LevelCardView levelCardTemplate;
+    [SerializeField] TextMeshProUGUI levelsStarsText;
+    [SerializeField] Button levelsBackButton;
 
     [Header("HUD")]
     [SerializeField] CanvasGroup hud;
     [SerializeField] TextMeshProUGUI scoreText;
     [SerializeField] RectTransform scorePop;
     [SerializeField] TextMeshProUGUI bestText;
+    [SerializeField] Image enemyIcon;
     [SerializeField] TextMeshProUGUI enemiesText;
     [SerializeField] RectTransform enemiesPop;
+    [SerializeField] RectTransform shotsPanel;
     [SerializeField] RectTransform shotsRow;
-    [SerializeField] Image shotPipTemplate;
-    [SerializeField] float shotsPanelPadding = 164f;
-    [SerializeField] float shotPipSpacing = 38f;
+    [SerializeField] Image shotIconTemplate;
+    [SerializeField] float shotsPanelPadding = 150f;
+    [SerializeField] float shotIconSpacing = 56f;
     [SerializeField] Button pauseButton;
 
-    [Header("Hint")]
+    [Header("Level banner")]
+    [SerializeField] CanvasGroup banner;
+    [SerializeField] TextMeshProUGUI bannerNumber;
+    [SerializeField] TextMeshProUGUI bannerName;
+    [SerializeField] TextMeshProUGUI bannerTagline;
+
+    [Header("Aim hint")]
     [SerializeField] CanvasGroup hint;
     [SerializeField] RectTransform hintHand;
     [SerializeField] RectTransform hintTrail;
     [SerializeField] TextMeshProUGUI hintText;
+
+    [Header("Ability")]
+    [SerializeField] CanvasGroup abilityPrompt;
+    [SerializeField] TextMeshProUGUI abilityText;
+    [SerializeField] RectTransform abilityRing;
+    [SerializeField] CanvasGroup teachOverlay;
+    [SerializeField] RectTransform teachFinger;
+    [SerializeField] RectTransform teachRing;
+    [SerializeField] TextMeshProUGUI teachText;
+    [Tooltip("Seconds into a flight before a bird's ability is taught for the first time.")]
+    [SerializeField] float teachDelay = 0.55f;
+    [SerializeField] float teachTimeScale = 0.08f;
 
     [Header("Pause")]
     [SerializeField] CanvasGroup pauseScreen;
@@ -56,7 +83,7 @@ public class GameUI : MonoBehaviour
     [SerializeField] Button resumeButton;
     [SerializeField] Button pauseRestartButton;
     [SerializeField] Button pauseSettingsButton;
-    [SerializeField] Button pauseMenuButton;
+    [SerializeField] Button pauseLevelsButton;
 
     [Header("Settings")]
     [SerializeField] CanvasGroup settingsScreen;
@@ -69,25 +96,34 @@ public class GameUI : MonoBehaviour
     [Header("End")]
     [SerializeField] CanvasGroup endScreen;
     [SerializeField] RectTransform endPanel;
+    [SerializeField] TextMeshProUGUI endLevelText;
     [SerializeField] TextMeshProUGUI endHeading;
     [SerializeField] Image[] endStars;
     [SerializeField] TextMeshProUGUI endScoreText;
     [SerializeField] TextMeshProUGUI endDetailText;
     [SerializeField] TextMeshProUGUI endBestText;
     [SerializeField] RectTransform newBestBadge;
+    [SerializeField] Button nextButton;
     [SerializeField] Button retryButton;
-    [SerializeField] Button endMenuButton;
+    [SerializeField] Button endLevelsButton;
 
-    readonly List<Image> mPips = new List<Image>();
+    readonly List<Image> mShotIcons = new List<Image>();
+    readonly List<LevelCardView> mCards = new List<LevelCardView>();
     readonly Dictionary<CanvasGroup, Coroutine> mFades = new Dictionary<CanvasGroup, Coroutine>();
     float mShownScore;
     float mScorePop;
     float mEnemiesPop;
     bool mSettingsFromPause;
     bool mSettingsOpen;
+    bool mLevelsOpen;
     bool mHintWanted;
     float mIdleTime;
     float mHintTime;
+    bool mBannerShown;
+    bool mAbilityShown;
+    bool mTeaching;
+    float mTeachTime;
+    float mNextSliderBlip;
 
     // ---- Setup -----------------------------------------------------------------
 
@@ -98,14 +134,16 @@ public class GameUI : MonoBehaviour
 
         playButton.onClick.AddListener(OnPlay);
         titleSettingsButton.onClick.AddListener(() => OpenSettings(false));
+        levelsBackButton.onClick.AddListener(CloseLevels);
         pauseButton.onClick.AddListener(() => flow.Pause());
         resumeButton.onClick.AddListener(() => flow.Resume());
         pauseRestartButton.onClick.AddListener(() => flow.Restart());
         pauseSettingsButton.onClick.AddListener(() => OpenSettings(true));
-        pauseMenuButton.onClick.AddListener(() => flow.GoToTitle());
+        pauseLevelsButton.onClick.AddListener(() => flow.GoToLevels());
         settingsDoneButton.onClick.AddListener(CloseSettings);
+        nextButton.onClick.AddListener(() => flow.NextLevel());
         retryButton.onClick.AddListener(() => flow.Restart());
-        endMenuButton.onClick.AddListener(() => flow.GoToTitle());
+        endLevelsButton.onClick.AddListener(() => flow.GoToLevels());
 
         musicSlider.SetValueWithoutNotify(SaveData.MusicVolume);
         sfxSlider.SetValueWithoutNotify(SaveData.SfxVolume);
@@ -114,15 +152,11 @@ public class GameUI : MonoBehaviour
         sfxSlider.onValueChanged.AddListener(OnSfxChanged);
         shakeToggle.onValueChanged.AddListener(v => SaveData.ScreenShake = v);
 
-        SetInstant(titleScreen, false);
-        SetInstant(hud, false);
-        SetInstant(hint, false);
-        SetInstant(pauseScreen, false);
-        SetInstant(settingsScreen, false);
-        SetInstant(endScreen, false);
-        SetInstant(scrim, false);
+        foreach (CanvasGroup group in new[] { titleScreen, levelsScreen, hud, hint, banner, abilityPrompt, teachOverlay, pauseScreen, settingsScreen, endScreen, scrim })
+            SetInstant(group, false);
         SetInstant(fade, true);
-        shotPipTemplate.gameObject.SetActive(false);
+        shotIconTemplate.gameObject.SetActive(false);
+        levelCardTemplate.gameObject.SetActive(false);
     }
 
     void OnEnable()
@@ -132,6 +166,7 @@ public class GameUI : MonoBehaviour
         flow.ScoreAdded += OnScoreAdded;
         flow.ShotsChanged += RefreshShots;
         flow.EnemiesChanged += OnEnemiesChanged;
+        flow.AbilityUsed += OnAbilityUsed;
         flow.Leaving += OnLeaving;
         launcher.Fired += OnFired;
     }
@@ -143,12 +178,17 @@ public class GameUI : MonoBehaviour
         flow.ScoreAdded -= OnScoreAdded;
         flow.ShotsChanged -= RefreshShots;
         flow.EnemiesChanged -= OnEnemiesChanged;
+        flow.AbilityUsed -= OnAbilityUsed;
         flow.Leaving -= OnLeaving;
         launcher.Fired -= OnFired;
     }
 
     void Start()
     {
+        LevelDefinition level = flow.Level;
+        if (level.enemies.Count > 0 && level.enemies[0].enemy.icon != null) enemyIcon.sprite = level.enemies[0].enemy.icon;
+        BuildShotQueue();
+        BuildLevelCards();
         RefreshBest();
         RefreshShots();
         OnEnemiesChanged();
@@ -165,17 +205,39 @@ public class GameUI : MonoBehaviour
             case GamePhase.Title:
                 Show(titleScreen, true, 0.5f);
                 StartCoroutine(Ease.Tween(0.7f, t => titleLogo.localScale = Vector3.one * Mathf.LerpUnclamped(0.7f, 1f, t), Ease.OutBack));
+                if (flow.OpenLevelsOnStart) OpenLevels();
                 break;
             case GamePhase.Aiming:
                 Show(titleScreen, false, 0.3f);
+                if (mLevelsOpen)
+                {
+                    mLevelsOpen = false;
+                    Show(levelsScreen, false, 0.2f);
+                    Show(scrim, false, 0.2f);
+                }
                 Show(hud, true, 0.4f);
                 mIdleTime = 0f;
+                if (!mBannerShown) StartCoroutine(ShowBanner());
                 break;
             case GamePhase.Won:
             case GamePhase.Lost:
                 StartCoroutine(EndSequence(phase == GamePhase.Won));
                 break;
         }
+    }
+
+    // The level's number, name and one line about it, shown as the level starts.
+    IEnumerator ShowBanner()
+    {
+        mBannerShown = true;
+        LevelDefinition level = flow.Level;
+        bannerNumber.text = "LEVEL " + (flow.LevelIndex + 1);
+        bannerName.text = level.displayName.ToUpperInvariant();
+        bannerTagline.text = level.tagline;
+        yield return Ease.Wait(0.5f);
+        Show(banner, true, 0.35f, false);
+        yield return Ease.Wait(2.6f);
+        Show(banner, false, 0.5f, false);
     }
 
     void OnPausedChanged(bool paused)
@@ -215,41 +277,109 @@ public class GameUI : MonoBehaviour
 
     void OnLeaving()
     {
+        EndTeaching();
         Show(fade, true, 0.3f);
     }
 
+    // ---- Shot queue ----------------------------------------------------------------
+
+    // One icon per shot the level gives, in firing order.
+    void BuildShotQueue()
+    {
+        foreach (ProjectileDefinition shot in flow.Level.shots)
+        {
+            Image icon = Instantiate(shotIconTemplate, shotsRow);
+            icon.sprite = shot.icon;
+            icon.gameObject.SetActive(true);
+            mShotIcons.Add(icon);
+        }
+    }
+
+    // Fired shots leave the queue; the one on the tee is drawn larger.
     void RefreshShots()
     {
-        while (mPips.Count < flow.ShotsTotal)
+        int used = flow.ShotsTotal - flow.ShotsLeft;
+        // While a shot is on the tee it is still "left"; once fired, the next one steps up.
+        for (int i = 0; i < mShotIcons.Count; i++)
         {
-            Image pip = Instantiate(shotPipTemplate, shotsRow);
-            pip.gameObject.SetActive(true);
-            mPips.Add(pip);
+            bool waiting = i >= used;
+            mShotIcons[i].gameObject.SetActive(waiting);
+            if (!waiting) continue;
+            bool next = i == used;
+            mShotIcons[i].rectTransform.localScale = Vector3.one * (next ? 1.2f : 0.82f);
+            mShotIcons[i].color = next ? Color.white : new Color(1f, 1f, 1f, 0.82f);
         }
-        // The panel grows with the number of shots the level gives.
-        var panel = (RectTransform)shotsRow.parent;
-        panel.sizeDelta = new Vector2(shotsPanelPadding + flow.ShotsTotal * shotPipSpacing, panel.sizeDelta.y);
+        float width = shotsPanelPadding + Mathf.Max(1, flow.ShotsLeft) * shotIconSpacing;
+        shotsPanel.sizeDelta = new Vector2(width, shotsPanel.sizeDelta.y);
+    }
 
-        for (int i = 0; i < mPips.Count; i++)
+    // ---- Level list -----------------------------------------------------------------
+
+    void BuildLevelCards()
+    {
+        LevelCatalog catalog = flow.Catalog;
+        for (int i = 0; i < catalog.Count; i++)
         {
-            bool available = i < flow.ShotsLeft;
-            mPips[i].color = available ? Palette.Accent : Palette.WithAlpha(Palette.TextDim, 0.35f);
-            mPips[i].rectTransform.localScale = Vector3.one * (available ? 1f : 0.7f);
+            LevelCardView card = Instantiate(levelCardTemplate, levelsGrid);
+            card.gameObject.SetActive(true);
+            mCards.Add(card);
         }
+        RefreshLevelCards();
+    }
+
+    void RefreshLevelCards()
+    {
+        LevelCatalog catalog = flow.Catalog;
+        int total = 0;
+        for (int i = 0; i < mCards.Count; i++)
+        {
+            int index = i;
+            int stars = SaveData.BestStars(catalog[i].id);
+            total += stars;
+            mCards[i].Set(i + 1, catalog[i].displayName, stars, flow.IsUnlocked(i), i == flow.LevelIndex, () => flow.PlayLevel(index));
+        }
+        string summary = total + " / " + catalog.Count * 3;
+        levelsStarsText.text = summary;
+        titleStarsText.text = summary;
+        titleStarsPanel.SetActive(total > 0);
+    }
+
+    void OpenLevels()
+    {
+        if (mLevelsOpen) return;
+        mLevelsOpen = true;
+        RefreshLevelCards();
+        Show(scrim, true, 0.25f);
+        Show(titleScreen, false, 0.2f);
+        Show(levelsScreen, true, 0.3f);
+        for (int i = 0; i < mCards.Count; i++)
+        {
+            RectTransform rect = (RectTransform)mCards[i].transform;
+            float delay = i * 0.035f;
+            StartCoroutine(PopIn(rect, delay));
+        }
+    }
+
+    IEnumerator PopIn(RectTransform rect, float delay)
+    {
+        rect.localScale = Vector3.one * 0.6f;
+        yield return Ease.Wait(delay);
+        yield return Ease.Tween(0.3f, t => rect.localScale = Vector3.one * Mathf.LerpUnclamped(0.6f, 1f, t), Ease.OutBack);
+    }
+
+    void CloseLevels()
+    {
+        if (!mLevelsOpen) return;
+        mLevelsOpen = false;
+        Show(levelsScreen, false, 0.2f);
+        Show(scrim, false, 0.2f);
+        Show(titleScreen, true, 0.25f);
     }
 
     void RefreshBest()
     {
         int best = SaveData.BestScore(flow.Level.id);
-        int stars = SaveData.BestStars(flow.Level.id);
         bestText.text = best > 0 ? "BEST " + best.ToString("N0") : "";
-        titleBestText.text = best > 0 ? "BEST  " + best.ToString("N0") : "";
-        titleBestPanel.SetActive(best > 0);
-        for (int i = 0; i < titleStars.Length; i++)
-        {
-            titleStars[i].gameObject.SetActive(best > 0);
-            titleStars[i].color = i < stars ? Palette.Accent : Palette.WithAlpha(Palette.TextDim, 0.35f);
-        }
     }
 
     // ---- Per frame -----------------------------------------------------------------
@@ -275,6 +405,7 @@ public class GameUI : MonoBehaviour
             playButtonRect.localScale = Vector3.one * (1f + 0.035f * Mathf.Sin(Time.unscaledTime * 3.2f));
 
         UpdateHint(dt);
+        UpdateAbility(dt);
     }
 
     void HandleKeys()
@@ -282,9 +413,11 @@ public class GameUI : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.P))
         {
             if (mSettingsOpen) CloseSettings();
+            else if (mLevelsOpen) CloseLevels();
             else flow.TogglePause();
         }
-        if (flow.Phase == GamePhase.Title && !mSettingsOpen && (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.Space)))
+        if (Input.GetKeyDown(KeyCode.Space) && flow.Phase == GamePhase.Flying) flow.TriggerAbility();
+        if (flow.Phase == GamePhase.Title && !mSettingsOpen && !mLevelsOpen && (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.Space)))
             OnPlay();
         if ((flow.Phase == GamePhase.Won || flow.Phase == GamePhase.Lost) && Input.GetKeyDown(KeyCode.R))
             flow.Restart();
@@ -322,11 +455,65 @@ public class GameUI : MonoBehaviour
         hintTrail.GetComponent<CanvasGroup>().alpha = alpha * 0.7f;
     }
 
+    // ---- Abilities --------------------------------------------------------------------
+
+    // While a tap would do something, say so. The first time a bird flies, the game
+    // slows right down and shows the tap, so the ability is learned by doing it.
+    void UpdateAbility(float dt)
+    {
+        Projectile projectile = flow.ActiveProjectile;
+        bool available = flow.Phase == GamePhase.Flying && !flow.Paused && projectile != null && projectile.AbilityAvailable;
+        if (available != mAbilityShown)
+        {
+            mAbilityShown = available;
+            if (available) abilityText.text = "TAP  ·  " + projectile.Definition.abilityLabel;
+            Show(abilityPrompt, available, 0.12f, false);
+        }
+        if (available) abilityRing.localScale = Vector3.one * (1f + 0.16f * Mathf.Sin(Time.unscaledTime * 11f));
+
+        bool teach = available && flow.Level.abilityHints && projectile.FlightTime >= teachDelay && !SaveData.Taught(projectile.Definition.id);
+        if (teach && !mTeaching)
+        {
+            mTeaching = true;
+            mTeachTime = 0f;
+            flow.TimeScaleOverride = teachTimeScale;
+            teachText.text = "TAP TO " + projectile.Definition.abilityLabel;
+            Show(teachOverlay, true, 0.15f, false);
+            sound.PlayPrompt();
+        }
+        if (!mTeaching) return;
+
+        mTeachTime += dt;
+        // A finger tapping: press, a ring spreading from it, lift.
+        float t = Mathf.Repeat(mTeachTime, 0.9f) / 0.9f;
+        teachFinger.localScale = Vector3.one * (t < 0.25f ? Mathf.Lerp(1.1f, 0.8f, t / 0.25f) : Mathf.Lerp(0.8f, 1.1f, (t - 0.25f) / 0.75f));
+        teachRing.localScale = Vector3.one * Mathf.Lerp(0.6f, 1.8f, Ease.OutCubic(t));
+        teachRing.GetComponent<CanvasGroup>().alpha = 1f - t;
+        if (!available || mTeachTime > 6f) EndTeaching();
+    }
+
+    void OnAbilityUsed(Projectile projectile)
+    {
+        string id = projectile.Definition.id;
+        if (!SaveData.Taught(id)) SaveData.MarkTaught(id);
+        EndTeaching();
+    }
+
+    void EndTeaching()
+    {
+        if (!mTeaching) return;
+        mTeaching = false;
+        flow.TimeScaleOverride = 0f;
+        Show(teachOverlay, false, 0.15f, false);
+    }
+
     // ---- Buttons ---------------------------------------------------------------------
 
     void OnPlay()
     {
-        flow.StartRun();
+        // With more than one level the menu leads to the level list.
+        if (flow.Catalog.Count > 1) OpenLevels();
+        else flow.StartRun();
     }
 
     void OpenSettings(bool fromPause)
@@ -374,21 +561,23 @@ public class GameUI : MonoBehaviour
         }
     }
 
-    float mNextSliderBlip;
-
     // ---- End screens ---------------------------------------------------------------------
 
     IEnumerator EndSequence(bool won)
     {
+        EndTeaching();
         Show(hud, false, 0.3f);
         Show(hint, false, 0.1f, false);
+        Show(banner, false, 0.1f, false);
         yield return Ease.Wait(won ? 1.1f : 0.7f);
 
-        endHeading.text = won ? "LEVEL CLEARED" : "OUT OF SHOTS";
+        endLevelText.text = "LEVEL " + (flow.LevelIndex + 1) + "  ·  " + flow.Level.displayName.ToUpperInvariant();
+        endHeading.text = won ? (flow.HasNextLevel ? "LEVEL CLEARED" : "ALL CLEARED!") : "OUT OF SHOTS";
         endHeading.color = won ? Palette.Good : Palette.Bad;
         endScoreText.text = "0";
         endBestText.text = "";
         newBestBadge.gameObject.SetActive(false);
+        nextButton.gameObject.SetActive(won && flow.HasNextLevel);
         if (won)
         {
             endDetailText.text = flow.ShotsLeft > 0
@@ -397,7 +586,7 @@ public class GameUI : MonoBehaviour
         }
         else
         {
-            endDetailText.text = flow.EnemiesLeft + (flow.EnemiesLeft == 1 ? " tin bot" : " tin bots") + " still standing";
+            endDetailText.text = flow.EnemiesLeft + (flow.EnemiesLeft == 1 ? " raccoon" : " raccoons") + " still standing";
         }
         for (int i = 0; i < endStars.Length; i++)
         {

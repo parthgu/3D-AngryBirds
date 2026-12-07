@@ -7,7 +7,7 @@ using UnityEngine.EventSystems;
 /// the same thing, and buttons drawn above it take their own presses first.
 ///
 /// Pulling works like a slingshot: down the screen winds the arm up, and sideways
-/// swings the aim the opposite way.
+/// swings the aim the opposite way. While a shot is flying, a tap uses its ability.
 /// </summary>
 public class AimPad : MonoBehaviour, IPointerDownHandler, IDragHandler, IPointerUpHandler
 {
@@ -30,6 +30,12 @@ public class AimPad : MonoBehaviour, IPointerDownHandler, IDragHandler, IPointer
 
     public void OnPointerDown(PointerEventData eventData)
     {
+        // With a shot in the air, a tap anywhere uses its ability.
+        if (flow.Phase == GamePhase.Flying)
+        {
+            flow.TriggerAbility();
+            return;
+        }
         if (Dragging || !CanAim) return;
         mPointerId = eventData.pointerId;
         mStart = eventData.position;
