@@ -1,6 +1,6 @@
-# Knockdown
+# 
 
-**[Play it in your browser](https://parthgu.github.io/Knockdown/)**. Nothing to install; it works with a mouse or a touchscreen.
+**[Play it in your browser](https://parthgu.github.io/knockdown/)**. Nothing to install; it works with a mouse or a touchscreen.
 
 ![Three shots from the game: a wren flaps up to knock a raccoon off a tall column, a woodpecker drills through a wood tower, and a kingfisher dives into a walled courtyard](docs/gameplay.gif)
 
@@ -42,7 +42,7 @@ unity build run .                                  # play it locally in a browse
 tools/deploy-web.sh                                # build and publish to GitHub Pages
 ```
 
-The published build is at https://parthgu.github.io/Knockdown/.
+The published build is at https://parthgu.github.io//.
 
 The build is gzip-compressed with Unity's decompression fallback, so it works from any static host, including `python3 -m http.server` in `Build/web`. The page it runs in is `Assets/WebGLTemplates/Game/index.html`; the player settings are applied by **Tools > Game > Apply Web Build Settings**.
 
